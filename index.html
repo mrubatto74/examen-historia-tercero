@@ -1,17 +1,22 @@
 <!DOCTYPE html>
-<!-- saved from url=(0063)file:///Users/maxrubatto/Downloads/historia-3ro-septiembre.html -->
+<!-- saved from url=(0047)file:///Users/maxrubatto/Downloads/index_1.html -->
 <html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101A33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Historia 3º">
 <title>Historia 3º — Clases 11 a 15</title>
 <style>
 :root{
   --tinta:#101A33; --superficie:#1B2745; --superficie-alta:#243154; --borde:#33406B;
   --texto:#E8E6E0; --tenue:#8A94AD; --senal:#F2B134; --acierto:#4FD1A5; --error:#FF7A7A;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--tinta);color:var(--texto);min-height:100%}
-body{font-family:Georgia,"Times New Roman",serif;line-height:1.55;padding:24px 18px 70px;-webkit-font-smoothing:antialiased}
+body{font-family:Georgia,"Times New Roman",serif;line-height:1.55;padding:24px 18px calc(60px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
 .envoltura{max-width:640px;margin:0 auto}
 .etiqueta{font-family:"Arial Narrow",Arial,system-ui,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:11px;color:var(--tenue)}
 .dato{font-family:"Courier New",Courier,monospace}
@@ -43,7 +48,6 @@ body{font-family:Georgia,"Times New Roman",serif;line-height:1.55;padding:24px 1
 @keyframes deslizar{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
 .pregunta{font-size:19px;line-height:1.45;margin:9px 0 18px}
 .consigna{font-size:18px;line-height:1.55;margin:10px 0 6px}
-.consigna em{color:var(--senal);font-style:italic}
 
 .opcion{display:block;width:100%;text-align:left;cursor:pointer;background:transparent;border:1px solid var(--borde);padding:12px 14px;margin-bottom:8px;color:var(--texto);font-family:inherit;font-size:16px;line-height:1.4;transition:background .15s,border-color .15s}
 .opcion:hover:not(:disabled){background:var(--superficie-alta);border-color:var(--tenue)}
@@ -52,7 +56,7 @@ body{font-family:Georgia,"Times New Roman",serif;line-height:1.55;padding:24px 1
 .opcion.mal{border-color:var(--error);background:rgba(255,122,122,.11)}
 .opcion .orden{font-family:"Courier New",Courier,monospace;color:var(--senal);margin-right:9px;font-size:14px}
 
-input[type=text],textarea{width:100%;background:var(--tinta);border:1px solid var(--borde);color:var(--texto);padding:12px 14px;font-family:inherit;font-size:16px;line-height:1.55}
+input[type=text],textarea{width:100%;background:var(--tinta);border:1px solid var(--borde);color:var(--texto);padding:12px 14px;font-family:inherit;font-size:16px;line-height:1.55;border-radius:0;-webkit-appearance:none}
 textarea{min-height:190px;resize:vertical}
 input[type=text]:focus,textarea:focus{outline:2px solid var(--senal);outline-offset:1px}
 
@@ -69,13 +73,12 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--senal);outline-off
 .porque strong{color:var(--texto);font-weight:normal}
 .progreso{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
 
-/* --- rúbrica --- */
 .criterio{border-left:3px solid var(--borde);padding:0 0 0 14px;margin:20px 0}
 .criterio.completo{border-left-color:var(--acierto)}
 .criterio-cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:10px}
 .criterio-cab .puntos{font-family:"Courier New",Courier,monospace;font-size:13px;color:var(--senal);white-space:nowrap}
 .item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:15px;line-height:1.45;color:var(--tenue)}
-.item input{margin-top:5px;accent-color:var(--acierto);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+.item input{margin-top:5px;accent-color:var(--acierto);width:17px;height:17px;flex-shrink:0;cursor:pointer}
 .item.marcado{color:var(--texto)}
 .marcador{position:sticky;bottom:0;background:var(--superficie-alta);border:1px solid var(--borde);padding:13px 16px;display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
 .marcador .nota{font-family:"Courier New",Courier,monospace;font-size:30px;line-height:1;color:var(--senal)}
@@ -93,13 +96,13 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--senal);outline-off
 <div class="envoltura">
   <div class="marca">
     <h1>Historia 3º — Clases 11 a 15</h1>
-    <span class="anio">1815 — 1820</span>
+    <span class="anio">Unidad 2</span>
   </div>
-  <p class="bajada">Restauración europea, Congreso de Tucumán, monarquía y república, federalismo artiguista, guerra y clases populares.</p>
-  <div id="app"><div class="riel"><div class="caja " data-caja="1"><span class="cuenta">30</span><span class="etiqueta">Por aprender</span></div><div class="caja " data-caja="2"><span class="cuenta">0</span><span class="etiqueta">En camino</span></div><div class="caja " data-caja="3"><span class="cuenta">0</span><span class="etiqueta">Sabido</span></div></div>
+  <p class="bajada">Restauración europea, proyectos de organización, consecuencias sociales y económicas de la guerra, plan continental y Constitución de 1819.</p>
+  <div id="app"><div class="riel"><div class="caja " data-caja="1"><span class="cuenta">63</span><span class="etiqueta">Por aprender</span></div><div class="caja " data-caja="2"><span class="cuenta">0</span><span class="etiqueta">En camino</span></div><div class="caja " data-caja="3"><span class="cuenta">0</span><span class="etiqueta">Sabido</span></div></div>
     <div class="opciones-modo">
       <button class="modo" id="m-repaso">Repaso rápido
-        <span class="desc">30 tarjetas de hechos, fechas y conceptos. 0 dominadas. Es la materia prima: sin estos datos no se puede argumentar.</span>
+        <span class="desc">63 tarjetas de hechos, fechas y conceptos de las cinco clases. 0 dominadas. Es la materia prima: sin estos datos no se puede argumentar.</span>
       </button>
       <button class="modo" id="m-simulacro">Simulacro con rúbrica
         <span class="desc">Las 3 consignas del modelo más 2 variantes probables. Escribís la respuesta y después la corregís contra los criterios del profesor.</span>
@@ -109,223 +112,352 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--senal);outline-off
     <div class="pesos" style="margin-top:8px">
       <div class="peso "><span>Conexión de eventos</span><span class="n">2.5</span></div><div class="peso "><span>Comparación de ideas</span><span class="n">2.5</span></div><div class="peso destacado"><span>Relación con el presente</span><span class="n">3.0</span></div><div class="peso "><span>Redacción y vocabulario</span><span class="n">2.0</span></div>
     </div>
-    <p class="aviso">Relación con el presente es el criterio que más pesa. Redacción vale 2 puntos: un quinto de la nota depende de cómo esté escrita la respuesta.</p>
+    <p class="aviso">Relación con el presente es el criterio que más pesa, y casi nunca está en la carpeta: hay que pensarlo antes. Redacción vale 2 puntos, un quinto de la nota.</p>
     <button class="boton tenue" id="reiniciar">Borrar progreso y borradores</button></div>
   <p class="pie" id="pie">El examen tiene 3 consignas a desarrollar. No hay opción múltiple.</p>
 </div>
 
 <script>
 /* ==========================================================================
-   CONTENIDO — editá solo esta parte.
+   CONTENIDO — tomado del cuadernillo, páginas 43 a 56.
+   Tipos: "opcion", "escrita", "orden".
    ========================================================================== */
 
-/* --- Modo 1: tarjetas de recuperación --- */
+const CLASES = {
+  11:"Clase 11 · La situación europea y latinoamericana hacia 1814",
+  12:"Clase 12 · Independencia argentina. Proyectos de organización",
+  13:"Clase 13 · Consecuencias sociales y económicas de la guerra",
+  14:"Clase 14 · Plan continental de San Martín",
+  15:"Clase 15 · Constitución de 1819. Caída del Directorio"
+};
+
 const TARJETAS = [
- {tipo:"escrita", p:"¿Qué rey volvió al trono de España en 1814 y restauró el absolutismo?",
-  ok:["fernando vii","fernando 7","fernando septimo","el rey fernando vii"],
-  por:"Anuló la Constitución de Cádiz de 1812 y persiguió a los liberales. Su regreso cerró la posibilidad de un acuerdo con las revoluciones americanas."},
- {tipo:"opcion", p:"¿Qué principio guió al Congreso de Viena (1814–1815)?",
-  op:["La legitimidad: restaurar las monarquías anteriores a Napoleón","La soberanía popular","La autodeterminación de las colonias","El libre comercio mundial"], ok:0,
-  por:"Las potencias vencedoras rediseñaron Europa borrando los cambios revolucionarios y repartiendo territorios según el equilibrio entre ellas."},
- {tipo:"opcion", p:"¿Qué era la Santa Alianza?",
-  op:["Un pacto de Rusia, Prusia y Austria para sofocar revoluciones liberales","Una alianza comercial entre España y Portugal","Un tratado de paz con Napoleón","Una coalición americana contra España"], ok:0,
-  por:"Comprometía a las monarquías a intervenir militarmente donde estallara una revolución. Convirtió a la independencia americana en una causa aislada."},
- {tipo:"opcion", p:"¿Cuál fue la consecuencia directa de la Restauración para América?",
-  op:["España, ya libre de la guerra, envió tropas a reconquistar sus colonias","España reconoció la independencia americana","Se firmó la paz con los revolucionarios","Inglaterra ocupó el Río de la Plata"], ok:0,
-  por:"La expedición de Morillo llegó a Venezuela y Nueva Granada en 1815. En el Río de la Plata se temía una expedición equivalente."},
- {tipo:"opcion", p:"¿Qué buscaba restablecer la Restauración monárquica?",
+/* ---------------- Clase 11 ---------------- */
+ {c:11, tipo:"opcion", p:"¿Qué buscaba restablecer la Restauración monárquica?",
   op:["El orden político y social anterior a la Revolución Francesa","El imperio de Napoleón","La república romana","El sistema colonial portugués"], ok:0,
-  por:"Incluyó dos operaciones: reponer en el trono a los monarcas desplazados y reorganizar las fronteras europeas."},
- {tipo:"opcion", p:"¿Qué potencias participaron del Congreso de Viena?",
+  por:"Se consolidó tras la derrota de Napoleón en 1815 e incluyó dos operaciones: restaurar a los monarcas desplazados y reorganizar las fronteras europeas."},
+ {c:11, tipo:"opcion", p:"¿Qué potencias participaron del Congreso de Viena?",
   op:["Austria, Rusia, Prusia e Inglaterra","Austria, Rusia y Prusia solamente","Francia, España y Portugal","Inglaterra y Francia"], ok:0,
-  por:"Cuidado con no confundirlo con la Santa Alianza, que firmaron solo Austria, Rusia y Prusia. Inglaterra participó de Viena pero quedó afuera de la Alianza."},
- {tipo:"escrita", p:"¿Qué emperador convocó el Congreso de Viena?",
+  por:"Ojo con no confundirlo con la Santa Alianza, que firmaron solo Austria, Rusia y Prusia. Inglaterra estuvo en Viena pero quedó afuera de la Alianza."},
+ {c:11, tipo:"escrita", p:"¿Qué emperador convocó el Congreso de Viena?",
   ok:["francisco i","francisco primero","francisco i de austria","francisco","emperador francisco i"],
   por:"Francisco I de Austria. La sede fue Viena y el arquitecto político del sistema fue su canciller, Metternich."},
- {tipo:"opcion", p:"Según la carpeta, ¿con qué criterio se trazaron las nuevas fronteras en Viena?",
-  op:["Sin considerar los intereses, culturas ni religiones de los pobladores","Respetando las nacionalidades existentes","Mediante plebiscitos populares","Siguiendo los límites naturales"], ok:0,
+ {c:11, tipo:"opcion", p:"¿Cuál era el objetivo del Congreso de Viena?",
+  op:["Restablecer las fronteras de Europa y reorganizar las ideologías del Antiguo Régimen","Repartir las colonias americanas","Crear un parlamento europeo","Firmar la paz con Inglaterra"], ok:0,
+  por:"Barnardás lo resume así: los vencedores de Bonaparte dibujaron un nuevo mapa del continente y crearon un sistema internacional que duró un siglo."},
+ {c:11, tipo:"opcion", p:"¿Con qué criterio se trazaron las nuevas fronteras en Viena?",
+  op:["Sin considerar los intereses, culturas ni religiones de los pobladores","Respetando las nacionalidades existentes","Mediante plebiscitos","Siguiendo los límites naturales"], ok:0,
   por:"Ese criterio explica los conflictos nacionalistas que estallaron en Europa durante todo el siglo XIX."},
- {tipo:"escrita", p:"¿Cómo se llamó el sistema de alianzas entre Austria, Rusia, Prusia e Inglaterra creado para contener a Francia?",
-  ok:["sistema metternich","metternich","el sistema metternich"],
-  por:"Buscaba impedir el resurgimiento de Francia y garantizar la ayuda mutua entre las potencias ante cualquier amenaza al orden restaurado."},
- {tipo:"opcion", p:"¿Qué le pidió Fernando VII a la Santa Alianza respecto de América?",
-  op:["Que interviniera militarmente para sofocar los movimientos independentistas","Que reconociera la independencia de las colonias","Que mediara con Inglaterra","Que financiara el comercio colonial"], ok:0,
-  por:"El principio de intervención de la Santa Alianza servía tanto contra las revoluciones europeas como contra las americanas."},
- {tipo:"opcion", p:"¿Por qué Inglaterra se opuso a que la Santa Alianza interviniera en América?",
+ {c:11, tipo:"opcion", p:"¿Quiénes firmaron la Santa Alianza y cuándo?",
+  op:["Austria, Rusia y Prusia, en septiembre de 1815","Austria, Rusia, Prusia e Inglaterra, en 1814","España, Francia y Portugal, en 1815","Todas las potencias europeas, en 1819"], ok:0,
+  por:"Tres monarquías, sin Inglaterra. Esa ausencia va a ser decisiva para América."},
+ {c:11, tipo:"opcion", p:"¿Cuál era el objetivo de la Santa Alianza?",
+  op:["Garantizar el poder de los monarcas y combatir todo intento revolucionario","Liberar a las colonias americanas","Repartirse el comercio mundial","Contener el avance de Inglaterra"], ok:0,
+  por:"Según El Historiador, su principal preocupación era combatir todo intento revolucionario que cuestionara el poder absoluto de los reyes."},
+ {c:11, tipo:"opcion", p:"¿Qué le pidió Fernando VII a la Santa Alianza respecto de América?",
+  op:["Que interviniera para sofocar los movimientos independentistas","Que reconociera la independencia de las colonias","Que mediara con Inglaterra","Que financiara el comercio colonial"], ok:0,
+  por:"El principio de intervención servía tanto contra las revoluciones europeas como contra las americanas."},
+ {c:11, tipo:"opcion", p:"¿Por qué Inglaterra se opuso a que la Santa Alianza interviniera en América?",
   op:["Por sus intereses económicos en la región","Por simpatía con los revolucionarios","Por un tratado firmado con España","Porque estaba en guerra con Austria"], ok:0,
-  por:"Dato clave: si esa intervención se hubiera concretado, la independencia americana habría enfrentado a toda Europa. El comercio inglés con América pesó más que la solidaridad monárquica."},
- {tipo:"escrita", p:"¿Qué derrota de noviembre de 1815 hizo perder definitivamente el Alto Perú?",
-  ok:["sipe sipe","sipe-sipe","batalla de sipe sipe","viluma"],
-  por:"Fue el tercer y último fracaso del Ejército del Norte. Convenció a San Martín de que por ese camino no se llegaba a Lima."},
- {tipo:"opcion", p:"¿Qué provincias no enviaron diputados al Congreso de Tucumán?",
-  op:["Las del Litoral, alineadas con Artigas","Las de Cuyo","Las del Alto Perú","Ninguna: asistieron todas"], ok:0,
-  por:"Santa Fe, Entre Ríos, Corrientes y la Banda Oriental estaban en la Liga de los Pueblos Libres y no reconocían la autoridad del Directorio porteño."},
- {tipo:"opcion", p:"¿Qué forma de gobierno propuso Belgrano en el Congreso de Tucumán?",
-  op:["Una monarquía incaica con capital en el Cusco","Una república federal","Un protectorado británico","Una monarquía portuguesa"], ok:0,
-  por:"Buscaba una fórmula que fuera aceptable para la Europa restaurada y que a la vez diera legitimidad americana al nuevo Estado."},
- {tipo:"opcion", p:"¿Por qué en 1816 se discutió seriamente coronar a un rey en el Río de la Plata?",
-  op:["Porque una monarquía constitucional tenía más chances de ser reconocida por Europa","Porque la población lo exigía","Porque Fernando VII lo había ofrecido","Porque la república estaba prohibida por ley"], ok:0,
-  por:"En plena Restauración, declararse república equivalía a declararse enemigo de todas las potencias. La monarquía era una estrategia diplomática."},
- {tipo:"orden", p:"Ordená cronológicamente estos hechos.",
-  items:[["Derrota de Sipe Sipe",1815],["Declaración de la Independencia en Tucumán",1816],["Cruce de los Andes",1817],["Batalla de Maipú",1818],["Batalla de Cepeda",1820]],
-  por:"Fijate la lógica: se pierde el norte, se declara la independencia, se cambia de estrategia hacia el Pacífico y finalmente se derrumba el poder central."},
- {tipo:"opcion", p:"¿En qué consistía el plan continental de San Martín?",
-  op:["Cruzar los Andes, liberar Chile y atacar Lima por mar","Insistir con el frente del Alto Perú","Negociar con Fernando VII","Buscar apoyo militar portugués"], ok:0,
-  por:"Entendió que la independencia no se aseguraba defendiendo territorio, sino destruyendo el centro del poder realista, que estaba en Lima."},
- {tipo:"escrita", p:"¿Quién conducía la campaña independentista en el norte de Sudamérica, complementaria a la de San Martín?",
-  ok:["bolivar","simon bolivar","bolívar","simón bolívar"],
-  por:"Bolívar avanzaba desde Venezuela y Nueva Granada. Las dos campañas funcionaban como una pinza sobre el Perú realista."},
- {tipo:"escrita", p:"¿Qué documento de 1813 reunía el programa político de Artigas?",
-  ok:["instrucciones del año xiii","las instrucciones del año xiii","instrucciones del año 13","instrucciones año xiii","instrucciones del ano xiii"],
-  por:"Pedían independencia, forma republicana, federación, autonomía de las provincias y capital fuera de Buenos Aires."},
- {tipo:"opcion", p:"¿Qué establecía el Reglamento de Tierras de 1815 de Artigas?",
-  op:["Repartir tierras priorizando a los más pobres: negros libres, indios y criollos sin recursos","Entregar la tierra a los comerciantes porteños","Vender las tierras públicas a Inglaterra","Devolver las tierras a la Corona"], ok:0,
-  por:"Su frase resume el criterio: los más infelices serán los más privilegiados. Fue la medida social más radical del período."},
- {tipo:"escrita", p:"¿Cómo se llamaba la confederación de provincias liderada por Artigas?",
-  ok:["liga de los pueblos libres","la liga de los pueblos libres","pueblos libres","liga federal"],
-  por:"Reunía a la Banda Oriental, Entre Ríos, Corrientes, Santa Fe y por momentos Córdoba, enfrentada al Directorio de Buenos Aires."},
- {tipo:"opcion", p:"¿Qué actitud tomó el Directorio ante la invasión portuguesa a la Banda Oriental en 1816?",
-  op:["La toleró, porque eliminaba a Artigas sin costo propio","La combatió con el Ejército del Norte","Pidió ayuda a España","Firmó una alianza con Artigas"], ok:0,
-  por:"Es la contradicción del período: el gobierno que acababa de declarar la independencia aceptó una ocupación extranjera para deshacerse de un rival interno."},
- {tipo:"opcion", p:"¿Qué era la papeleta de conchabo?",
-  op:["Un certificado de que el peón estaba empleado por un patrón","Un permiso para comerciar","Un documento de identidad para votar","Un título de propiedad de la tierra"], ok:0,
-  por:"El patrón la firmaba. Sin ella, un gaucho no podía circular libremente ni justificar su medio de vida."},
- {tipo:"opcion", p:"¿Qué le ocurría a quien era hallado sin papeleta de conchabo?",
-  op:["Era declarado vago y malentretenido y destinado al ejército o a trabajos forzados","Recibía una multa menor","Se le retiraba el derecho a votar","No pasaba nada"], ok:0,
-  por:"Fue el mecanismo legal que convirtió al gaucho, hasta entonces libre y móvil, en mano de obra fija de la estancia."},
- {tipo:"opcion", p:"¿Qué efecto económico tuvo la pérdida del Alto Perú?",
-  op:["Se cortó el circuito de la plata de Potosí que abastecía al interior","Aumentó la producción de trigo","Creció la industria textil de Buenos Aires","Se abarataron las importaciones"], ok:0,
-  por:"El interior perdió su principal mercado y su fuente de metálico. Su decadencia frente a Buenos Aires arranca acá."},
- {tipo:"opcion", p:"¿A quién benefició la política de libre comercio del Directorio?",
-  op:["A Buenos Aires y su aduana, en perjuicio de las artesanías del interior","A los productores de Tucumán y Córdoba","A los comerciantes españoles","Al Alto Perú"], ok:0,
-  por:"Las manufacturas inglesas entraban baratas por el puerto y destruían la producción de ponchos, tejidos y vinos del interior."},
- {tipo:"opcion", p:"¿Cuál era la base social del federalismo artiguista?",
-  op:["Gauchos, indios, negros libres, criollos pobres y hacendados del Litoral","La élite mercantil porteña","El clero y la nobleza española","Los comerciantes ingleses"], ok:0,
-  por:"Por eso su programa incluía reparto de tierras: no era solo una discusión sobre la forma del Estado, sino sobre quién tenía derechos."},
- {tipo:"escrita", p:"¿Qué batalla de 1820 disolvió el poder central y abrió el período de las autonomías provinciales?",
-  ok:["cepeda","batalla de cepeda","la de cepeda"],
-  por:"Las fuerzas de Santa Fe y Entre Ríos derrotaron al Directorio. Desaparecieron el Director Supremo y el Congreso: quedaron las provincias."},
- {tipo:"opcion", p:"¿Qué fórmula se agregó a la Declaración de Independencia poco después del 9 de julio?",
-  op:["Y de toda otra dominación extranjera","Bajo la protección de Inglaterra","Con reconocimiento de Portugal","Sujeta a la Santa Alianza"], ok:0,
-  por:"Se agregó por el avance portugués sobre la Banda Oriental y por las sospechas sobre los planes monárquicos del Directorio."},
- {tipo:"opcion", p:"¿Qué reclamaba el federalismo respecto de la aduana y los ríos?",
-  op:["Libre navegación de los ríos y reparto de la renta aduanera entre las provincias","Cerrar los ríos al comercio","Entregar la aduana a Inglaterra","Eliminar todo impuesto"], ok:0,
-  por:"Buenos Aires cobraba sola la renta de la aduana y controlaba el acceso al Atlántico. Ese es el corazón material del conflicto."}
+  por:"Dato clave: si esa intervención se concretaba, la independencia americana enfrentaba a toda Europa. El comercio inglés pesó más que la solidaridad entre monarcas."},
+ {c:11, tipo:"escrita", p:"¿Cómo se llamó el sistema de alianzas entre Austria, Rusia, Prusia e Inglaterra creado para contener a Francia?",
+  ok:["sistema metternich","metternich","el sistema metternich"],
+  por:"Buscaba impedir el resurgimiento de Francia y garantizar la ayuda mutua entre las potencias si aparecían revoluciones o ideas revolucionarias."},
+ {c:11, tipo:"opcion", p:"¿Por qué fracasó el intento de los monarcas de recuperar sus tronos?",
+  op:["Por obstáculos tanto socioeconómicos como ideológicos","Porque Inglaterra los invadió","Porque Napoleón regresó al poder","Porque no tenían ejércitos"], ok:0,
+  por:"Las ideas de la Revolución Francesa y los cambios económicos del período ya no se podían borrar por decreto."},
+
+/* ---------------- Clase 12 ---------------- */
+ {c:12, tipo:"opcion", p:"¿Hacia dónde partieron las tres campañas enviadas desde Buenos Aires para difundir la Revolución?",
+  op:["Al Alto Perú, al Paraguay y a la Banda Oriental","A Chile, Perú y Brasil","A Cuyo, Córdoba y Salta","A Montevideo, Asunción y Lima"], ok:0,
+  por:"El grito del 25 de mayo fue importante pero solo impactó en Buenos Aires. Había que llevarlo al resto del virreinato."},
+ {c:12, tipo:"opcion", p:"¿Por qué Paraguay desconoció la autoridad de la Primera Junta?",
+  op:["Estaban cansados de que Buenos Aires explotara el puerto sin dejar desarrollarse a otras ciudades","Porque eran leales a España","Porque preferían unirse a Brasil","Porque no tenían noticias de la Revolución"], ok:0,
+  por:"En 1811 los patriotas locales desplazaron a los realistas y formaron su propio gobierno. El conflicto no era solo contra España: era contra el monopolio porteño."},
+ {c:12, tipo:"opcion", p:"¿Qué hizo Buenos Aires durante el sitio de Montevideo en 1811?",
+  op:["Firmó un alto al fuego con los españoles, lo que se consideró una traición","Envió su flota a apoyar a Artigas","Declaró la independencia de la Banda Oriental","Ocupó Montevideo"], ok:0,
+  por:"No tenía buena flota y no se animó a sumar sus fuerzas. La consecuencia fue el Éxodo hacia Entre Ríos y la consagración de Artigas como referente popular."},
+ {c:12, tipo:"orden", p:"Ordená las formas de gobierno que se sucedieron.",
+  items:[["Primera Junta",1],["Junta Grande",2],["Triunvirato",3],["Directorio",4]],
+  por:"Esa sucesión muestra la inestabilidad y la falta de rumbo en la organización de las Provincias Unidas."},
+ {c:12, tipo:"escrita", p:"¿Qué logia promovió el reemplazo del Primer Triunvirato por el Segundo?",
+  ok:["logia lautaro","la logia lautaro","lautaro"],
+  por:"Creada por San Martín, Carlos de Alvear y Bernardo de Monteagudo."},
+ {c:12, tipo:"opcion", p:"¿Cuáles eran los dos modelos de país enfrentados?",
+  op:["Las Provincias Unidas dependientes de Buenos Aires y la Liga de los Pueblos Libres de Artigas","Monarquía y república","Unitarios y conservadores","Realistas y patriotas"], ok:0,
+  por:"Uno dependía del poder central de Buenos Aires; el otro proponía equidad entre todas las provincias."},
+ {c:12, tipo:"opcion", p:"¿Qué exigían las provincias de la Liga de los Pueblos Libres?",
+  op:["Independencia absoluta de España y un sistema federal de representación con equidad entre provincias","Un rey americano","La unión con Brasil","Mantener el vínculo con Fernando VII"], ok:0,
+  por:"Querían cortar los lazos de manera radical y que ninguna provincia, como Buenos Aires, se impusiera sobre las demás."},
+ {c:12, tipo:"opcion", p:"¿Por qué se precipitó la declaración de la independencia en 1816?",
+  op:["Las revoluciones de Caracas, Bogotá y Santiago habían sido sofocadas y solo se sostenía el gobierno de Buenos Aires","Porque España lo había ofrecido","Porque Inglaterra lo exigía","Porque ya se había ganado la guerra"], ok:0,
+  por:"El contexto internacional adverso le dio carácter urgente a una decisión que se venía postergando."},
+ {c:12, tipo:"opcion", p:"¿Qué hizo la Liga de los Pueblos Libres mientras sesionaba el Congreso de Tucumán?",
+  op:["Organizó un Congreso paralelo y realizó su propia declaración de independencia","Envió diputados a Tucumán","Se alió con los realistas","Disolvió sus fuerzas"], ok:0,
+  por:"La Banda Oriental y el Litoral desconfiaban de Buenos Aires y temían que los objetivos del Congreso no se cumplieran."},
+ {c:12, tipo:"opcion", p:"¿De qué se declararon independientes las Provincias Unidas el 9 de julio de 1816?",
+  op:["De la dominación de los reyes de España y su metrópoli","De toda potencia europea","Del Reino de Portugal","Del Virreinato del Perú"], ok:0,
+  por:"El nombre usado fue Provincias Unidas de Sud América. No todos los diputados querían independencia definitiva: algunos solo buscaban separarse de España."},
+ {c:12, tipo:"opcion", p:"¿Qué se agregó a la fórmula del juramento el 19 de julio y por qué?",
+  op:["Y de toda otra dominación extranjera, por temor a Inglaterra o Portugal","La forma republicana de gobierno","La religión católica como oficial","El nombre de Argentina"], ok:0,
+  por:"Diez días después de la declaración. Era un blindaje contra el riesgo de cambiar un amo por otro."},
+ {c:12, tipo:"opcion", p:"¿Quiénes respaldaron la propuesta de coronar a un rey Inca?",
+  op:["Manuel Belgrano y José de San Martín","Los diputados porteños","Artigas y el Litoral","Bernardino Rivadavia"], ok:0,
+  por:"Belgrano veía en la legitimidad histórica del Imperio Incaico un símbolo de unión entre pueblos originarios, criollos y europeos."},
+ {c:12, tipo:"opcion", p:"¿Cuál era el argumento de San Martín a favor de la monarquía constitucional?",
+  op:["Un monarca con poder limitado daría estabilidad y evitaría la anarquía","Era la única forma de gobierno legítima","Lo exigía la Santa Alianza","Permitiría anexar el Perú"], ok:0,
+  por:"Lo planteaba como una solución intermedia en un momento de incertidumbre, con división de poderes."},
+ {c:12, tipo:"opcion", p:"¿Qué postura tomó Buenos Aires frente a la idea de coronar un rey Inca?",
+  op:["La ridiculizó y se opuso, prefiriendo un modelo republicano","La apoyó con entusiasmo","Propuso un rey español","Se abstuvo de opinar"], ok:0,
+  por:"Atención a este punto: Buenos Aires era republicana y centralista a la vez. La veía como una falta de realismo político, y con su poder económico y militar su postura prevaleció."},
+
+/* ---------------- Clase 13 ---------------- */
+ {c:13, tipo:"opcion", p:"¿Sobre quiénes recayó el peso económico de las guerras de independencia?",
+  op:["Sobre los comerciantes monopolistas y también sobre los criollos","Sobre los estancieros","Sobre la Iglesia","Sobre los comerciantes ingleses"], ok:0,
+  por:"Los monopolistas eran antes poderosos y privilegiados por la corona. Los criollos se perjudicaron porque la guerra detuvo el tráfico comercial."},
+ {c:13, tipo:"opcion", p:"¿Qué provocó la pérdida del Alto Perú en el antiguo virreinato?",
+  op:["La ruptura del circuito comercial interior, el empobrecimiento y la recesión","Un aumento de las exportaciones","La llegada de inversiones europeas","El fin de la guerra civil"], ok:0,
+  por:"El interior perdió su principal mercado y su fuente de metálico."},
+ {c:13, tipo:"opcion", p:"¿Qué gobierno modificó realmente la reglamentación comercial del virrey Cisneros?",
+  op:["El Primer Triunvirato, por sugerencia de Rivadavia","La Primera Junta","El Directorio","El Congreso de Tucumán"], ok:0,
+  por:"Matiz importante: se suele culpar a la Primera Junta del librecambio, pero ella no la modificó. Con el Segundo Triunvirato se quitaron las últimas trabas al comercio inglés."},
+ {c:13, tipo:"opcion", p:"Según Luis Alberto Romero, ¿qué problema no resolvió la independencia?",
+  op:["La dependencia económica de otras potencias, como Gran Bretaña","La falta de un ejército","El conflicto religioso","La escasez de tierras"], ok:0,
+  por:"El país dejó de depender de España pero quedó con una economía débil y fragmentada, sin una economía nacional consolidada."},
+ {c:13, tipo:"opcion", p:"Según Halperín Donghi, ¿qué cambió en la estructura económica tras la guerra?",
+  op:["Los patrones coloniales fueron reemplazados por relaciones capitalistas, en un proceso lento","Se volvió al sistema colonial","Se industrializó el país rápidamente","No hubo cambios significativos"], ok:0,
+  por:"La independencia trajo no solo la ruptura con España sino una crisis de las estructuras sociales organizadas bajo el régimen colonial."},
+ {c:13, tipo:"opcion", p:"¿Qué matiz hay sobre las artesanías del interior durante la guerra?",
+  op:["Fueron perjudicadas por la importación, pero se compensó con la demanda de artículos para el ejército","Desaparecieron por completo","Crecieron sin dificultades","Se exportaron a Inglaterra"], ok:0,
+  por:"El daño más profundo llegó después, cuando la guerra terminó y quedó solo la competencia de las manufacturas inglesas."},
+ {c:13, tipo:"opcion", p:"¿Qué diferencia hay entre un agregado y un arrendatario?",
+  op:["El agregado se instalaba en tierras ajenas con sus animales; el arrendatario pagaba un alquiler","Son lo mismo","El agregado era dueño de la tierra","El arrendatario trabajaba sin cobrar"], ok:0,
+  por:"Junto a los estancieros, ambos formaban el mapa social de la campaña bonaerense."},
+ {c:13, tipo:"opcion", p:"¿Por qué muchos campesinos perdieron las tierras que ocupaban?",
+  op:["No tenían título legal: el trámite era engorroso y costoso para ellos","Las vendieron voluntariamente","Se las quitó el gobierno español","Las abandonaron por la guerra"], ok:0,
+  por:"El poder ganado por los estancieros tras la independencia les permitió apropiarse legalmente de esas tierras a bajo costo. Así se consolidó y expandió el latifundio."},
+ {c:13, tipo:"opcion", p:"¿Cómo beneficiaron los nuevos gobiernos a los ganaderos?",
+  op:["Eliminaron el pago de derechos de exportación a los frutos del país, como los cueros","Les entregaron tierras gratis","Les dieron créditos ingleses","Les otorgaron el monopolio del comercio"], ok:0,
+  por:"Era una política deliberada de fomento de las exportaciones."},
+ {c:13, tipo:"opcion", p:"¿Cómo cambió la composición de las clases dirigentes tras la independencia?",
+  op:["Los estancieros ganaron importancia; antes las élites eran fundamentalmente comerciantes","No hubo cambios","La Iglesia pasó a dirigir","Los militares españoles conservaron el poder"], ok:0,
+  por:"Los comerciantes no participaban en la producción de lo que vendían. Los estancieros sí, y ese fue el nuevo eje del poder."},
+ {c:13, tipo:"opcion", p:"¿Con qué criterio se reclutaba a los soldados?",
+  op:["Con todos los vagos y hombres sin ocupación conocida de 18 a 40 años","Por sorteo entre toda la población","Solo con voluntarios","Con hijos de familias acomodadas"], ok:0,
+  por:"En esa categoría las clases dirigentes incluían a los gauchos. El ejército también sirvió como vía de ascenso social para quienes no se destacaban."},
+ {c:13, tipo:"opcion", p:"¿Por qué a los gauchos también se los llamaba changadores?",
+  op:["Porque vivían de changas: trabajos ocasionales y trueque en las pulperías","Por su forma de montar","Por su origen paraguayo","Por su papel en el ejército"], ok:0,
+  por:"Eran jinetes libres en tierras de frontera sin alambrados, que domaban caballos y se alimentaban de vacunos cimarrones."},
+ {c:13, tipo:"opcion", p:"Además de la papeleta, ¿qué necesitaba un campesino para viajar?",
+  op:["Una constancia del patrón que explicara las razones del traslado","Un permiso del cura","Un pasaporte provincial","Nada más"], ok:0,
+  por:"Por eso el apunte dice que se limitaba o eliminaba su libertad personal, justo mientras la revolución afirmaba los postulados de libertad."},
+ {c:13, tipo:"opcion", p:"¿Cuál era el objetivo declarado de la papeleta de conchabo?",
+  op:["Disciplinar la mano de obra para devolver la prosperidad a la región","Registrar a la población","Cobrar impuestos","Organizar las elecciones"], ok:0,
+  por:"Sin papeleta, el campesino era considerado vago o mal entretenido y podía ser detenido."},
+ {c:13, tipo:"opcion", p:"¿Qué pasó con los trabajadores de la ciudad durante la guerra?",
+  op:["Eludieron mejor la leva y sus salarios subieron por la escasez de mano de obra","Sufrieron más que los del campo","Fueron todos reclutados","Emigraron a Europa"], ok:0,
+  por:"Ese contraste entre campo y ciudad es uno de los mejores ejemplos para mostrar que la guerra afectó de manera desigual a los sectores populares."},
+
+/* ---------------- Clase 14 ---------------- */
+ {c:14, tipo:"opcion", p:"¿Qué advirtió San Martín en 1814 como jefe del Ejército del Norte?",
+  op:["Que insistir por el Norte llevaría a una guerra de desgaste","Que había que negociar con España","Que el Alto Perú ya estaba perdido para siempre","Que Buenos Aires debía rendirse"], ok:0,
+  por:"Esa guerra habría diezmado los pocos recursos económicos y humanos con los que contaba la Revolución."},
+ {c:14, tipo:"opcion", p:"¿En qué consistía el plan continental?",
+  op:["Cruzar los Andes, reforzar la revolución chilena, unir recursos y navegar el Pacífico hacia el Perú","Atacar Lima por tierra desde el norte","Invadir Brasil","Bloquear el puerto de Montevideo"], ok:0,
+  por:"Lima era el corazón del poderío español en Sudamérica. El plan buscaba unir los recursos materiales y humanos del Río de la Plata y de Chile."},
+ {c:14, tipo:"escrita", p:"¿Qué cargo solicitó San Martín para ejecutar su plan?",
+  ok:["gobernador intendente de cuyo","gobernador de cuyo","intendente de cuyo","gobernador intendente cuyo"],
+  por:"Cuyo comprendía Mendoza, San Juan y San Luis. Llegó a Mendoza el 9 de septiembre de 1814 para armar un ejército profesional."},
+ {c:14, tipo:"opcion", p:"¿En qué consistió la guerra gaucha de Güemes?",
+  op:["Formar grupos de gauchos armados que hostigaban a los españoles sin dar batalla decisiva","Una gran batalla campal en Salta","Un bloqueo naval","Una alianza con los realistas"], ok:0,
+  por:"Mientras San Martín preparaba el ejército en Mendoza, esa estrategia mantuvo protegida la frontera norte."},
+ {c:14, tipo:"opcion", p:"¿Cómo se organizó el cruce de los Andes en 1817?",
+  op:["Por seis pasos, de manera sincronizada y simultánea","Por un único paso principal","En balsas por el Pacífico","En tres etapas sucesivas"], ok:0,
+  por:"La coordinación debía ser total: una mínima falla en cualquiera de las columnas ponía en riesgo todo el plan."},
+ {c:14, tipo:"orden", p:"Ordená cronológicamente la campaña libertadora.",
+  items:[["Batalla de Chacabuco",1817],["Independencia de Chile proclamada por O'Higgins",1818],["Batalla de Maipú",1818.5],["San Martín entra en Lima",1821],["Entrevista de Guayaquil",1822]],
+  por:"Entre Chile y Maipú está la derrota de Cancha Rayada, tras la cual San Martín reorganizó sus fuerzas sin desalentarse."},
+ {c:14, tipo:"opcion", p:"¿Qué respuesta obtuvo San Martín de Buenos Aires tras Chacabuco?",
+  op:["No obtuvo el apoyo oficial ni la financiación necesaria para la campaña al Perú","Recibió tropas y dinero","Le ordenaron volver","Le enviaron una flota completa"], ok:0,
+  por:"La falta de ayuda del gobierno argentino es una de las razones por las que después pidió auxilio a Bolívar."},
+ {c:14, tipo:"opcion", p:"¿Cómo colaboraron las mujeres cuyanas con la cruzada libertadora?",
+  op:["Con dinero, alimentos y ropa, y sosteniendo las fincas cuando los hombres partieron","Solo bordando la bandera","Combatiendo en el frente","No participaron"], ok:0,
+  por:"La bandera de los Andes la bordaron Remedios de Escalada, Dolores Prats de Huysi, Laureana Ferrari, Mercedes Álvarez y Margarita Corvalán."},
+ {c:14, tipo:"opcion", p:"¿Qué sostuvo Bolívar en la Carta de Jamaica de 1815?",
+  op:["Que el sistema federal sería el más deseable, pero las circunstancias exigían uno centralizado con ejecutivo fuerte","Que había que volver a la monarquía","Que América debía unirse a Estados Unidos","Que la independencia era imposible"], ok:0,
+  por:"Repitió esos conceptos en el Discurso de Angostura, en febrero de 1819. Su idea era estados separados pero unidos por objetivos comunes."},
+ {c:14, tipo:"opcion", p:"¿Por qué Bolívar incorporó la emancipación de los esclavos a su programa?",
+  op:["Para congraciarse con los llaneros de Páez, que eran en general gente de color","Por presión inglesa","Porque lo exigía el Congreso de Angostura","Para cumplir un tratado con Haití"], ok:0,
+  por:"También ascendió a militares pardos y repartió las propiedades de los enemigos entre soldados y oficiales."},
+ {c:14, tipo:"escrita", p:"¿Qué victoria de agosto de 1819 permitió a Bolívar entrar en Bogotá?",
+  ok:["boyaca","boyacá","batalla de boyaca","la de boyaca"],
+  por:"Después el Congreso de Angostura proclamó la Gran Colombia, que unía los actuales Colombia y Venezuela."},
+ {c:14, tipo:"opcion", p:"¿Qué decidió San Martín tras la entrevista de Guayaquil en 1822?",
+  op:["Renunciar al mando político y militar del Perú y dejar la campaña en manos de Bolívar","Continuar solo hacia el Alto Perú","Regresar a combatir en Chile","Aliarse con los realistas"], ok:0,
+  por:"Habría ofrecido pelear bajo las órdenes de Bolívar y este se habría negado. En 1824 se embarcó a Europa con su hija."},
+
+/* ---------------- Clase 15 ---------------- */
+ {c:15, tipo:"opcion", p:"¿Qué fue la Constitución de 1819?",
+  op:["La primera Carta Magna de la nación argentina","Un tratado con España","Un reglamento provincial","Una ley de comercio"], ok:0,
+  por:"Aprobada el 22 de abril de 1819 y jurada el 25 de mayo de ese mismo año."},
+ {c:15, tipo:"opcion", p:"¿Dónde se redactó la Constitución de 1819?",
+  op:["En Buenos Aires, adonde se había trasladado el Congreso de Tucumán","En San Miguel de Tucumán","En Córdoba","En Montevideo"], ok:0,
+  por:"El dato importa: un congreso nacido en Tucumán terminó dictando desde Buenos Aires una constitución centralista."},
+ {c:15, tipo:"opcion", p:"¿Qué carácter tenía la Constitución de 1819?",
+  op:["Preferentemente unitaria, con el centralismo como modelo de gestión estatal","Federal","Monárquica declarada","Confederal"], ok:0,
+  por:"Se contraponía a la visión federal de las provincias de la Liga de los Pueblos Libres, celosas de su autonomía."},
+ {c:15, tipo:"opcion", p:"¿Qué constituciones inspiraron el texto de 1819?",
+  op:["La de Estados Unidos, la de Francia y parcialmente la liberal española de 1812","Solo la española","La inglesa","La de la Gran Colombia"], ok:0,
+  por:"A eso se sumó la legislación preexistente en los territorios de las Provincias Unidas."},
+ {c:15, tipo:"opcion", p:"¿Qué forma de gobierno establecía la Constitución de 1819?",
+  op:["No especificaba ninguna: algunas características podían sugerir una monarquía constitucional","La república federal","La monarquía absoluta","Un directorio vitalicio"], ok:0,
+  por:"En esos momentos todavía se barajaba coronar a algún príncipe para los dominios del Río de la Plata."},
+ {c:15, tipo:"opcion", p:"¿Qué establecía el artículo 1º de la Constitución de 1819?",
+  op:["Que la religión católica, apostólica y romana era la oficial y el Estado la protegería","La libertad de cultos","La abolición de la esclavitud","La forma republicana de gobierno"], ok:0,
+  por:"Es uno de los puntos que la actividad de la carpeta propone discutir en relación con el debate político actual."},
+ {c:15, tipo:"opcion", p:"¿Cómo se elegía y por cuánto tiempo gobernaba el Director Supremo?",
+  op:["Lo elegían las cámaras del congreso y gobernaba cinco años, reelegible una vez","Lo elegía el pueblo por cuatro años","Era un cargo vitalicio","Lo designaban los gobernadores"], ok:0,
+  por:"Entre sus funciones estaba nombrar a los gobernadores de las provincias: por eso las provincias la rechazaron."},
+ {c:15, tipo:"opcion", p:"¿Cómo se componía la Cámara de Diputados según la Constitución de 1819?",
+  op:["Un diputado cada veinticinco mil habitantes, por cuatro años","Un diputado por provincia","Diputados vitalicios","Elegidos por el Director Supremo"], ok:0,
+  por:"El Senado, en cambio, incluía tres militares de alto rango, tres eclesiásticos, representantes de las universidades y al propio Director Supremo."},
+ {c:15, tipo:"opcion", p:"¿Por qué las provincias rechazaron la Constitución de 1819?",
+  op:["Por su carácter unitario: no contenía referencias a los gobiernos provinciales","Por establecer la religión católica","Por ser demasiado democrática","Por copiar el modelo francés"], ok:0,
+  por:"El epígrafe que la acompaña lo resume: hecha por unos pocos, para unos pocos y que duró poco."},
+ {c:15, tipo:"opcion", p:"¿Qué caudillos avanzaron sobre Buenos Aires en 1820?",
+  op:["Estanislao López de Santa Fe y Francisco Ramírez de Entre Ríos","Artigas y Güemes","Rosas y Quiroga","Dorrego y Lavalle"], ok:0,
+  por:"Enfrentaron al Directorio de José Rondeau en la batalla de Cepeda, en febrero de 1820."},
+ {c:15, tipo:"opcion", p:"¿Cuál fue el resultado de la batalla de Cepeda?",
+  op:["Buenos Aires fue derrotada y el Directorio se disolvió","Buenos Aires impuso la Constitución","Se firmó un acuerdo federal","Artigas recuperó la Banda Oriental"], ok:0,
+  por:"Termina el intento de organizar el país desde un poder central y empieza el período de las autonomías provinciales."}
 ];
 
-/* --- Modo 2: consignas de desarrollo con rúbrica --- */
+/* --- Consignas de desarrollo con rúbrica --- */
 const PESOS = {c1:2.5, c2:2.5, c3:3.0, c4:2.0};
 const NOMBRES = {c1:"Conexión de eventos", c2:"Comparación de ideas", c3:"Relación con el presente", c4:"Redacción y vocabulario"};
 
 const CONSIGNAS = [
 {
- origen:"Del modelo",
+ origen:"Consigna 1 · del modelo",
  texto:"Explicá cómo la Restauración Monárquica en Europa tras la derrota de Napoleón influyó de manera directa en las decisiones tomadas en el Río de la Plata hacia 1816, tanto en la urgencia del Congreso de Tucumán como en los planes militares de San Martín y Bolívar.",
- c1:["La derrota de Napoleón (1814–1815) devuelve el trono a Fernando VII, que restaura el absolutismo y anula la Constitución de Cádiz",
-     "El Congreso de Viena (Austria, Rusia, Prusia e Inglaterra) reorganiza las fronteras y restaura las ideologías del Antiguo Régimen",
-     "La Santa Alianza (Austria, Rusia y Prusia, 1815) se compromete a combatir todo intento revolucionario contra el poder absoluto de los reyes",
-     "Fernando VII pide a la Santa Alianza que intervenga en América, pero Inglaterra se opone por sus intereses económicos en la región",
-     "España, liberada de la guerra peninsular, puede enviar tropas de reconquista a América (expedición de Morillo, 1815)",
-     "La derrota de Sipe Sipe (1815) deja el camino abierto a los realistas desde el Alto Perú",
-     "Las Provincias Unidas quedan aisladas: ninguna potencia europea apoyaría una revolución republicana"],
- c2:["Declarar la independencia era condición para negociar como Estado y para dar legitimidad a los ejércitos: de ahí la urgencia de 1816",
-     "Frente a la Europa restaurada se debatió coronar un rey (monarquía incaica de Belgrano o príncipe europeo) por ser más presentable que una república",
-     "San Martín abandona el frente del Alto Perú y diseña el plan continental: cruzar los Andes, liberar Chile, atacar Lima por mar",
-     "Bolívar opera desde el norte: ambas campañas forman una pinza sobre el centro realista del Perú",
-     "Los dos comparten el diagnóstico de que la independencia no se asegura defendiendo territorio sino destruyendo el poder realista en su centro"],
- c3:["El contexto internacional condiciona las decisiones internas de un país, ayer y hoy",
-     "El reconocimiento internacional sigue siendo condición de existencia efectiva de un Estado",
-     "Un ejemplo actual de un país cuya soberanía o independencia se discute en foros internacionales",
-     "Los bloques y alianzas de hoy cumplen un papel comparable al de la Santa Alianza: alinear políticas internas"],
- c4:["Usar el vocabulario de la carpeta: Restauración monárquica, Antiguo Régimen, Santa Alianza, sistema Metternich, Directorio, plan continental",
+ c1:["La Restauración se consolida tras la derrota de Napoleón en 1815 y busca restablecer el orden anterior a la Revolución Francesa",
+     "El Congreso de Viena (Austria, Rusia, Prusia e Inglaterra) reorganiza las fronteras y las ideologías del Antiguo Régimen",
+     "La Santa Alianza (Austria, Rusia y Prusia, septiembre de 1815) se compromete a combatir todo intento revolucionario contra el poder absoluto de los reyes",
+     "Fernando VII pide la intervención de la Santa Alianza en América, pero Inglaterra se opone por sus intereses económicos en la región",
+     "Las revoluciones de Caracas, Bogotá y Santiago son sofocadas: el único gobierno patriota que se sostiene es el de Buenos Aires",
+     "Ese aislamiento vuelve urgente y precipitada la declaración de independencia de 1816"],
+ c2:["El Congreso de Tucumán se precipita por el contexto internacional adverso, no por una decisión planificada con tiempo",
+     "Frente a la Europa restaurada se discute una monarquía constitucional como forma de proteger la soberanía ante una posible intervención militar",
+     "San Martín advierte en 1814 que insistir por el Norte sería una guerra de desgaste y diseña el plan continental: Andes, Chile, Pacífico, Lima",
+     "Bolívar avanza de norte a sur y sostiene en la Carta de Jamaica que las circunstancias exigen un poder ejecutivo fuerte y centralizado",
+     "Ambos comparten el diagnóstico de que la independencia se define atacando el centro del poder español y no defendiendo territorio",
+     "El plan de San Martín pudo completarse gracias a la actuación del ejército de Bolívar"],
+ c3:["El contexto internacional condiciona hoy, igual que entonces, las decisiones internas de un país",
+     "El reconocimiento internacional sigue siendo condición para que un Estado funcione: crédito, comercio, tratados",
+     "Los intereses económicos de las potencias pesan más que sus alianzas declaradas, como mostró Inglaterra en 1815",
+     "Un ejemplo actual de bloques o alianzas que alinean las políticas internas de sus miembros"],
+ c4:["Usar el vocabulario de la carpeta: Restauración monárquica, Antiguo Régimen, Santa Alianza, sistema Metternich, plan continental",
      "Ordenar la respuesta: contexto europeo, después efecto en el Río de la Plata, después decisiones concretas",
      "Fechar los hechos que se mencionan",
      "Escribir párrafos conectados, no una lista de datos sueltos"]
 },
 {
- origen:"Del modelo",
+ origen:"Consigna 2 · del modelo",
  texto:"Compará las propuestas de organización política que se enfrentaron en la región entre 1815 y 1819 (Monarquía vs. República y Centralismo porteño vs. Federalismo de Artigas), indicando qué sectores sociales o figuras defendían cada postura.",
- c1:["1815: cae Alvear y se convoca al Congreso; ese mismo año Artigas reúne el Congreso de Oriente y dicta el Reglamento de Tierras",
-     "1816: el Congreso de Tucumán sesiona sin los diputados del Litoral artiguista",
-     "1816–1820: invasión portuguesa a la Banda Oriental, tolerada por el Directorio porque debilitaba a Artigas",
-     "1820: la batalla de Cepeda disuelve el poder central y deja a las provincias autónomas",
-     "Las Instrucciones del año XIII (1813) ya habían fijado por escrito el programa federal"],
- c2:["Monarquía: Belgrano y sectores del Congreso y del Directorio; buscaba reconocimiento europeo y orden social interno",
-     "República: Artigas y el Litoral; asociada a la soberanía popular y a la participación de los sectores bajos",
-     "Centralismo porteño: Directorio y comerciantes de Buenos Aires; control exclusivo de la aduana y del puerto",
-     "Federalismo artiguista: autonomía provincial, libre navegación de los ríos, reparto de la renta aduanera, capital fuera de Buenos Aires",
-     "Base social contrastante: élite mercantil e ilustrada porteña frente a gauchos, indios, negros libres, criollos pobres y hacendados del Litoral",
-     "El Reglamento de Tierras muestra que la disputa no era solo institucional sino sobre quién tenía derechos"],
- c3:["La tensión entre Buenos Aires y el interior sigue vigente en la discusión sobre coparticipación federal",
-     "El debate actual sobre centralización del poder frente a autonomía de las provincias",
-     "El reparto de los recursos del puerto y la aduana como conflicto que atraviesa dos siglos",
-     "Cómo se resuelven hoy estas disputas por vía institucional y no por la guerra civil"],
- c4:["Usar los términos propios: federalismo, centralismo, soberanía particular de los pueblos, Liga de los Pueblos Libres, Directorio",
-     "Comparar en paralelo eje por eje, en vez de describir primero uno y después el otro",
+ c1:["Desde 1811 se acumulan los conflictos: Paraguay desconoce a la Primera Junta y la Banda Oriental protagoniza el Éxodo tras el alto al fuego que Buenos Aires firma con los españoles",
+     "Se suceden Primera Junta, Junta Grande, Triunviratos y Directorio sin lograr estabilidad",
+     "1816: el Congreso de Tucumán sesiona sin la Banda Oriental ni el Litoral, que desconfiaban de Buenos Aires",
+     "La Liga de los Pueblos Libres organiza un Congreso paralelo y hace su propia declaración de independencia",
+     "1819: la Constitución unitaria enfrenta a los caudillos federales con el Directorio de José Rondeau",
+     "Febrero de 1820: en Cepeda, López y Ramírez derrotan a Buenos Aires y el Directorio se disuelve"],
+ c2:["Son dos ejes distintos y hay que tratarlos por separado: monarquía o república por un lado, centralismo o federalismo por el otro",
+     "Monarquía constitucional: propuesta por una parte significativa de los diputados, inspirada en la Europa restaurada y en el temor a una intervención extranjera",
+     "Rey Inca: respaldado por Belgrano, que veía en la legitimidad histórica del Imperio Incaico un factor de cohesión e identidad propia",
+     "San Martín apoyaba una monarquía constitucional con poder limitado como solución intermedia para evitar la anarquía",
+     "Buenos Aires ridiculizó la propuesta del rey Inca y, con su poder económico y militar, impuso la opción republicana",
+     "Centralismo: las Provincias Unidas dependientes del poder central de Buenos Aires",
+     "Federalismo: la Liga de los Pueblos Libres de Artigas, que exigía independencia absoluta de España y representación federal con equidad entre provincias",
+     "La Constitución de 1819 fue el intento unitario de cerrar la disputa y fracasó por no contemplar a los gobiernos provinciales"],
+ c3:["La tensión entre Buenos Aires y el interior sigue presente en la discusión sobre el reparto de recursos",
+     "El debate entre concentrar el poder y respetar la autonomía provincial no se cerró en 1820",
+     "La Constitución de 1819 declaraba una religión oficial: comparar con el debate actual sobre el lugar de la religión en el Estado",
+     "Hoy estas disputas se dirimen por vía institucional y no por la guerra civil"],
+ c4:["Usar los términos de la carpeta: monarquía constitucional, Liga de los Pueblos Libres, Directorio, unitario, federal, caudillos",
+     "Comparar eje por eje, no describir primero una postura y después la otra",
      "Nombrar quién defendía cada postura, no solo enunciar la postura",
-     "Evitar juzgar con categorías de hoy sin explicar el contexto"]
+     "No confundir los ejes: Buenos Aires era republicana y centralista a la vez"]
 },
 {
- origen:"Del modelo",
+ origen:"Consigna 3 · del modelo",
  texto:"Analizá cómo las guerras de independencia transformaron la economía y la vida cotidiana de las clases populares (como la exigencia de la papeleta de conchabo a los gauchos), y reflexioná sobre en qué medida la libertad de trabajo y circulación que existe hoy se diferencia de aquellas restricciones del siglo XIX.",
- c1:["La guerra permanente desde 1810 obliga a financiar ejércitos y a llenarlos de hombres mediante la leva forzosa",
-     "La pérdida del Alto Perú corta el circuito de la plata de Potosí que abastecía al interior",
-     "La economía se reorienta al Atlántico: crecen la ganadería y la estancia en Buenos Aires",
-     "El libre comercio beneficia al puerto y arruina las artesanías del interior (Córdoba, Tucumán, Catamarca)",
-     "Gauchos, indios y esclavos son incorporados a la fuerza a los ejércitos"],
- c2:["La papeleta de conchabo certificaba que el peón trabajaba para un patrón, y la firmaba el patrón",
-     "Sin papeleta se lo declaraba vago y malentretenido: destino al ejército o a trabajos forzados",
-     "Su función real era fijar al gaucho, antes libre y móvil, como mano de obra estable de la estancia",
-     "Restringía la circulación además del trabajo: moverse sin papel volvía sospechoso a cualquiera",
-     "Contraste central: la independencia proclamaba libertad mientras endurecía la coerción sobre los sectores populares"],
+ c1:["El peso económico de la guerra recayó sobre los comerciantes monopolistas y también sobre los criollos, porque el conflicto detuvo el tráfico comercial",
+     "La pérdida del Alto Perú rompió el circuito comercial interior y provocó empobrecimiento y recesión",
+     "El comercio cambió de rumbo, casi exclusivamente hacia Inglaterra, y también de manos: crecieron los comerciantes ingleses establecidos en la región",
+     "La guerra se transformó en guerra civil, y por eso sus consecuencias económicas fueron más serias y duraderas",
+     "Los estancieros desplazaron a los comerciantes en las clases dirigentes y se consolidó el latifundio",
+     "Los campesinos sin título legal perdieron sus tierras, que los hacendados se apropiaron legalmente a bajo costo"],
+ c2:["La papeleta de conchabo certificaba el trabajo; sin ella el campesino era considerado vago o mal entretenido y podía ser detenido",
+     "Para viajar hacía falta además una constancia del patrón que justificara las razones del traslado",
+     "Su objetivo declarado era disciplinar la mano de obra y devolver la prosperidad a la región",
+     "Contradicción central: se limitaba la libertad personal justo mientras la revolución proclamaba los postulados de libertad",
+     "Contraste entre campo y ciudad: los trabajadores urbanos eludieron mejor la leva y sus salarios subieron por escasez de mano de obra",
+     "El gaucho pasó de jinete libre en tierras sin alambrados a mano de obra fija y vigilada"],
  c3:["Hoy la Constitución garantiza trabajar y ejercer industria lícita, y entrar, transitar y salir del territorio",
-     "El trabajo forzoso está prohibido y la relación laboral se rige por contrato y por derechos laborales",
+     "El trabajo forzoso está prohibido y la relación laboral se rige por contrato y por derechos exigibles",
      "Persisten formas de coerción: informalidad, trabajo forzado, servidumbre por deuda",
-     "Los documentos de hoy acreditan identidad y derechos; la papeleta, en cambio, habilitaba o castigaba el movimiento",
-     "Matizar: la libertad hoy es un derecho exigible, no una concesión del patrón"],
- c4:["Usar los términos del período: conchabo, leva, vago y malentretenido, circuito comercial, ganaderización",
+     "Un documento hoy acredita identidad y derechos; la papeleta, en cambio, la firmaba el patrón y habilitaba o castigaba el movimiento",
+     "Matizar: la libertad hoy es un derecho reclamable, no una concesión del empleador"],
+ c4:["Usar el vocabulario de la carpeta: conchabo, leva, changadores, agregados, arrendatarios, latifundio",
      "Distinguir con claridad libertad formal de libertad efectiva",
      "Tomar una posición fundada en la parte reflexiva, sin quedarse en la descripción",
      "Cerrar con una conclusión propia, no con un resumen de lo ya dicho"]
 },
 {
- origen:"Variante probable",
- texto:"Explicá por qué el Congreso de Tucumán declaró la independencia en 1816 y no antes, relacionando la decisión con la situación militar en el Alto Perú y con el contexto internacional.",
- c1:["Entre 1810 y 1815 se gobernó en nombre de Fernando VII: la máscara permitía no romper del todo con España",
-     "El regreso de Fernando VII en 1814 vuelve insostenible esa ficción",
-     "Sipe Sipe (1815) muestra que la guerra podía perderse y exige definiciones",
-     "La Restauración europea deja a la revolución sin aliados posibles",
-     "El avance portugués sobre la Banda Oriental amenaza con otra dominación extranjera"],
- c2:["Un Estado sin independencia declarada no podía firmar tratados ni conseguir préstamos ni reconocimiento",
-     "San Martín presionaba por la declaración para que su ejército peleara por una causa definida y no por una ambigüedad",
-     "Se contrapone la posición de quienes preferían esperar un momento internacional más favorable",
-     "La discusión monárquica convivió con la declaración: independencia no significaba automáticamente república"],
- c3:["Los momentos en que un país define su rumbo bajo presión externa, y cómo se toman esas decisiones hoy",
-     "El valor del reconocimiento internacional para un Estado nuevo",
-     "Cómo la urgencia militar o económica condiciona decisiones políticas de largo plazo"],
- c4:["Fechar con precisión y distinguir causas de detonantes",
-     "Usar vocabulario del período: máscara de Fernando VII, Directorio, Restauración",
-     "Responder la pregunta que se hace (por qué en 1816 y no antes), sin desviarse a narrar la sesión"]
+ origen:"Variante probable · Clase 15",
+ texto:"Explicá por qué la Constitución de 1819 fue rechazada por varias provincias y qué consecuencias tuvo ese rechazo en la organización política de la Argentina. Analizá además si los debates que planteaba, como el centralismo y la religión oficial, siguen vigentes hoy.",
+ c1:["Fue aprobada el 22 de abril de 1819 y jurada el 25 de mayo, redactada en Buenos Aires tras el traslado del Congreso",
+     "Su carácter era preferentemente unitario y adoptaba el centralismo como modelo de gestión estatal",
+     "No contenía referencias a los gobiernos provinciales, lo que enfrentó a las provincias celosas de su autonomía",
+     "El conflicto derivó en enfrentamientos armados entre los caudillos federales y el Directorio de Rondeau",
+     "En febrero de 1820, López y Ramírez derrotaron a Buenos Aires en Cepeda y el Directorio se disolvió"],
+ c2:["No especificaba una forma de gobierno concreta y algunas características podían sugerir una monarquía constitucional",
+     "Se inspiraba en las constituciones de Estados Unidos, Francia y parcialmente en la liberal española de 1812",
+     "Establecía división de poderes, pero el Director Supremo nombraba a los gobernadores provinciales",
+     "El artículo 1º declaraba la religión católica como oficial y comprometía al Estado a protegerla",
+     "Contraponer el proyecto unitario con el federal de la Liga de los Pueblos Libres",
+     "Pese al rechazo, buena parte de sus artículos fue base de la Constitución de 1826"],
+ c3:["El debate entre centralizar el poder y respetar la autonomía provincial sigue abierto",
+     "La discusión actual sobre el lugar de la religión en el Estado y la libertad de cultos",
+     "Cómo se resuelven hoy estos desacuerdos por vía institucional y no por las armas",
+     "Qué sectores ganan y qué sectores pierden cuando el poder se concentra"],
+ c4:["Usar los términos precisos: unitario, federal, Director Supremo, Alta Corte de Justicia, caudillos",
+     "Explicar el rechazo por sus causas, no solo narrar que ocurrió",
+     "Sostener una posición propia en la parte de análisis actual",
+     "Fechar con precisión"]
 },
 {
- origen:"Variante probable",
- texto:"Compará la situación de gauchos, indios y esclavos antes y después de las guerras de independencia, y discutí en qué medida la independencia significó libertad para todos los sectores sociales.",
- c1:["La guerra necesita soldados: se recurre a la leva de gauchos e indios y al rescate de esclavos para las filas",
-     "La Asamblea del año XIII dicta la libertad de vientres, pero no abole la esclavitud",
-     "El Reglamento de Tierras de Artigas (1815) reparte tierras priorizando a los más pobres, y es la excepción del período",
-     "Tras la guerra se endurece el control sobre la mano de obra rural mediante la papeleta de conchabo",
-     "El avance de la estancia reduce el espacio de vida autónoma del gaucho"],
- c2:["La independencia política del Estado no equivalió a la libertad concreta de los sectores populares",
-     "Comparar la promesa igualitaria de 1810–1816 con las prácticas efectivas de coerción laboral",
-     "Contrastar el proyecto artiguista, que sí redistribuía, con el orden que se impuso después de su derrota",
-     "El esclavo que peleaba obtenía la libertad a cambio de la vida: una libertad condicionada",
-     "Distinguir entre igualdad ante la ley proclamada y desigualdad social sostenida"],
- c3:["La diferencia entre derechos declarados y derechos ejercidos, ayer y hoy",
-     "Situaciones actuales donde la ley reconoce un derecho que en los hechos no se cumple",
-     "Cómo se amplió la ciudadanía a lo largo de dos siglos y qué grupos quedaron afuera más tiempo"],
- c4:["Evitar el anacronismo: explicar el contexto antes de juzgar",
-     "Sostener una tesis clara sobre si hubo o no libertad para todos",
-     "Usar ejemplos concretos y no generalizaciones"]
+ origen:"Variante probable · Clase 14",
+ texto:"Analizá el plan continental de San Martín y explicá por qué su realización dependió tanto de decisiones estratégicas como del aporte de sectores que suelen quedar fuera del relato, como las mujeres cuyanas, los esclavos y los gauchos de Güemes.",
+ c1:["En 1814 San Martín advierte que insistir por el Norte llevaría a una guerra de desgaste que agotaría los recursos de la Revolución",
+     "Pide el cargo de Gobernador Intendente de Cuyo y llega a Mendoza el 9 de septiembre de 1814",
+     "Güemes protege la frontera norte con la guerra gaucha: hostigamiento constante sin batalla decisiva",
+     "En 1817 el Ejército de los Andes cruza por seis pasos de manera sincronizada y simultánea",
+     "Chacabuco (1817), la independencia de Chile y Maipú (1818) abren el camino al Pacífico",
+     "Buenos Aires no aportó el apoyo oficial ni la financiación para la campaña al Perú"],
+ c2:["Las mujeres cuyanas aportaron dinero, alimentos y ropa, y sostuvieron las fincas cuando los hombres partieron",
+     "La bandera de los Andes fue bordada por Remedios de Escalada, Dolores Prats de Huysi, Laureana Ferrari, Mercedes Álvarez y Margarita Corvalán",
+     "La cesión de esclavos supuso un incremento importante en el número de soldados de infantería",
+     "Bolívar también incorporó la emancipación de los esclavos y el ascenso de militares pardos para sumar a los llaneros de Páez",
+     "Comparar el reconocimiento histórico que recibieron los jefes militares con el que recibieron estos sectores",
+     "El plan de San Martín solo se completó gracias a la actuación del ejército de Bolívar"],
+ c3:["Quiénes quedan dentro y fuera del relato histórico, y quién decide eso",
+     "El trabajo no reconocido que sostiene una empresa colectiva, ayer y hoy",
+     "Cómo se recuerdan hoy estos aportes en los actos escolares, monumentos y feriados",
+     "La diferencia entre participar de un proceso y ser reconocido por haberlo hecho"],
+ c4:["Usar el vocabulario del período: plan continental, guerra gaucha, Ejército de los Andes, llaneros",
+     "Articular lo estratégico con lo social en vez de tratarlos como dos temas sueltos",
+     "Nombrar personas y hechos concretos, no generalizar",
+     "Sostener una tesis clara sobre el reconocimiento histórico"]
 }
 ];
 /* ====================== fin del contenido editable ====================== */
@@ -346,6 +478,7 @@ const pie = document.getElementById("pie");
 const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
 const mezclar = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const idx = () => TARJETAS.map((t,i)=>({t,i}));
 
 function riel(activa){
   const t={1:0,2:0,3:0};
@@ -354,14 +487,13 @@ function riel(activa){
   return `<div class="riel">${[1,2,3].map(k=>`<div class="caja ${activa===k?"activa":""}" data-caja="${k}"><span class="cuenta">${t[k]}</span><span class="etiqueta">${n[k]}</span></div>`).join("")}</div>`;
 }
 
-/* ---------------- inicio ---------------- */
 function inicio(){
   pie.textContent = "El examen tiene 3 consignas a desarrollar. No hay opción múltiple.";
   const sabidas = TARJETAS.filter((_,i)=>cajaDe(i)===3).length;
   app.innerHTML = riel() + `
     <div class="opciones-modo">
       <button class="modo" id="m-repaso">Repaso rápido
-        <span class="desc">${TARJETAS.length} tarjetas de hechos, fechas y conceptos. ${sabidas} dominadas. Es la materia prima: sin estos datos no se puede argumentar.</span>
+        <span class="desc">${TARJETAS.length} tarjetas de hechos, fechas y conceptos de las cinco clases. ${sabidas} dominadas. Es la materia prima: sin estos datos no se puede argumentar.</span>
       </button>
       <button class="modo" id="m-simulacro">Simulacro con rúbrica
         <span class="desc">Las 3 consignas del modelo más 2 variantes probables. Escribís la respuesta y después la corregís contra los criterios del profesor.</span>
@@ -371,9 +503,9 @@ function inicio(){
     <div class="pesos" style="margin-top:8px">
       ${Object.keys(PESOS).map(k=>`<div class="peso ${k==="c3"?"destacado":""}"><span>${NOMBRES[k]}</span><span class="n">${PESOS[k].toFixed(1)}</span></div>`).join("")}
     </div>
-    <p class="aviso">Relación con el presente es el criterio que más pesa. Redacción vale 2 puntos: un quinto de la nota depende de cómo esté escrita la respuesta.</p>
+    <p class="aviso">Relación con el presente es el criterio que más pesa, y casi nunca está en la carpeta: hay que pensarlo antes. Redacción vale 2 puntos, un quinto de la nota.</p>
     <button class="boton tenue" id="reiniciar">Borrar progreso y borradores</button>`;
-  document.getElementById("m-repaso").onclick = arrancarRepaso;
+  document.getElementById("m-repaso").onclick = menuClases;
   document.getElementById("m-simulacro").onclick = listaConsignas;
   document.getElementById("reiniciar").onclick = () => {
     if(confirm("¿Borrar el progreso de las tarjetas y todos los borradores escritos?")){
@@ -382,11 +514,29 @@ function inicio(){
   };
 }
 
-/* ---------------- modo repaso ---------------- */
+function menuClases(){
+  pie.textContent="";
+  app.innerHTML = riel() + `<div class="progreso"><span class="etiqueta">Repaso rápido</span>
+      <button class="boton tenue" style="margin:0" id="volver">Inicio</button></div>
+    <div class="opciones-modo">
+      <button class="modo" data-clase="0">Todas las clases
+        <span class="desc">Mezcla las cinco. Prioriza siempre lo peor sabido.</span></button>
+      ${Object.keys(CLASES).map(c=>{
+        const propias = idx().filter(o=>o.t.c==c);
+        const sab = propias.filter(o=>cajaDe(o.i)===3).length;
+        return `<button class="modo" data-clase="${c}">${esc(CLASES[c].split(" · ")[1])}
+          <span class="desc dato" style="font-size:12px">Clase ${c} · ${sab} de ${propias.length} dominadas</span></button>`;
+      }).join("")}
+    </div>`;
+  document.getElementById("volver").onclick=inicio;
+  document.querySelectorAll(".modo").forEach(b=>b.onclick=()=>arrancarRepaso(Number(b.dataset.clase)));
+}
+
 let S=null;
-function arrancarRepaso(){
-  const cola = TARJETAS.map((t,i)=>({t,i})).sort((a,b)=>cajaDe(a.i)-cajaDe(b.i)).slice(0,8);
-  S={cola:mezclar(cola),pos:0,bien:0,total:0,fallos:[]};
+function arrancarRepaso(clase){
+  const pool = clase ? idx().filter(o=>o.t.c===clase) : idx();
+  const cola = pool.sort((a,b)=>cajaDe(a.i)-cajaDe(b.i)).slice(0,8);
+  S={cola:mezclar(cola),pos:0,bien:0,total:0,fallos:[],clase};
   siguiente();
 }
 function siguiente(){
@@ -396,14 +546,14 @@ function siguiente(){
   if(t.tipo==="opcion"){
     cuerpo = mezclar(t.op.map((txt,k)=>({txt,k}))).map(o=>`<button class="opcion" data-k="${o.k}">${esc(o.txt)}</button>`).join("");
   } else if(t.tipo==="escrita"){
-    cuerpo = `<input type="text" id="campo" autocomplete="off" placeholder="Escribí tu respuesta"><button class="boton" id="comprobar">Comprobar</button>`;
+    cuerpo = `<input type="text" id="campo" autocomplete="off" autocapitalize="none" placeholder="Escribí tu respuesta"><button class="boton" id="comprobar">Comprobar</button>`;
   } else {
     cuerpo = mezclar(t.items.map((it,k)=>({txt:it[0],k}))).map(o=>`<button class="opcion" data-k="${o.k}"><span class="orden"></span>${esc(o.txt)}</button>`).join("")
            + `<button class="boton" id="comprobar" disabled>Comprobar</button>`;
   }
   app.innerHTML = riel(cajaDe(i)) + `
     <div class="progreso">
-      <span class="etiqueta">Repaso rápido</span>
+      <span class="etiqueta">Clase ${t.c}</span>
       <span class="dato" style="font-size:13px;color:var(--tenue)">${S.pos+1} / ${S.cola.length}</span>
     </div>
     <div class="tarjeta entra">
@@ -452,7 +602,7 @@ function resolver(bien,boton){
     } else if(t.tipo==="escrita"){
       correcta=t.ok[0].charAt(0).toUpperCase()+t.ok[0].slice(1);
     } else {
-      correcta=t.items.slice().sort((a,b)=>a[1]-b[1]).map(x=>`${x[0]} (${x[1]})`).join(" → ");
+      correcta=t.items.slice().sort((a,b)=>a[1]-b[1]).map(x=>x[0]).join(" → ");
     }
   }
   document.getElementById("veredicto").innerHTML=`
@@ -470,17 +620,16 @@ function cierreRepaso(){
     <div class="cierre">
       <span class="etiqueta">Ronda terminada</span>
       <p class="marca-grande">${S.bien}/${S.total}</p>
-      ${S.fallos.length?`<div class="repasar"><span class="etiqueta">Para volver a mirar en la carpeta</span><ul>${S.fallos.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:`<p class="porque" style="margin-top:14px">Ronda perfecta. Ya podés pasar al simulacro.</p>`}
+      ${S.fallos.length?`<div class="repasar"><span class="etiqueta">Para volver a mirar en la carpeta</span><ul>${S.fallos.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:`<p class="porque" style="margin-top:14px">Ronda perfecta.</p>`}
       <div class="botonera" style="justify-content:center">
         <button class="boton" id="otra">Otra ronda</button>
-        <button class="boton tenue" id="volver">Volver al inicio</button>
+        <button class="boton tenue" id="volver">Elegir clase</button>
       </div>
     </div>`;
-  document.getElementById("otra").onclick=arrancarRepaso;
-  document.getElementById("volver").onclick=inicio;
+  document.getElementById("otra").onclick=()=>arrancarRepaso(S.clase);
+  document.getElementById("volver").onclick=menuClases;
 }
 
-/* ---------------- modo simulacro ---------------- */
 function listaConsignas(){
   pie.textContent="";
   app.innerHTML=`<div class="progreso"><span class="etiqueta">Simulacro con rúbrica</span>
@@ -489,8 +638,8 @@ function listaConsignas(){
     <div class="opciones-modo">${CONSIGNAS.map((c,i)=>{
       const escrito=(borradores[i]||"").trim().length;
       return `<button class="modo" data-i="${i}">
-        <span class="etiqueta">${c.origen}</span>
-        <span class="desc" style="color:var(--texto);font-size:16px;margin-top:6px">${esc(c.texto.slice(0,110))}…</span>
+        <span class="etiqueta">${esc(c.origen)}</span>
+        <span class="desc" style="color:var(--texto);font-size:16px;margin-top:6px">${esc(c.texto.slice(0,105))}…</span>
         <span class="desc dato" style="font-size:12px">${escrito?escrito+" caracteres escritos":"sin empezar"}</span>
       </button>`;}).join("")}</div>`;
   document.getElementById("volver").onclick=inicio;
@@ -499,7 +648,7 @@ function listaConsignas(){
 
 function escribir(i){
   const c=CONSIGNAS[i];
-  app.innerHTML=`<div class="progreso"><span class="etiqueta">${c.origen}</span>
+  app.innerHTML=`<div class="progreso"><span class="etiqueta">${esc(c.origen)}</span>
       <button class="boton tenue" style="margin:0" id="atras">Volver</button></div>
     <div class="tarjeta entra">
       <p class="consigna">${esc(c.texto)}</p>
@@ -517,19 +666,16 @@ function escribir(i){
     cont.textContent=palabras+" palabras";
     borradores[i]=ta.value; guardarBorradores();
   };
-  ta.oninput=actualizar; actualizar(); ta.focus();
+  ta.oninput=actualizar; actualizar();
   document.getElementById("atras").onclick=listaConsignas;
   document.getElementById("corregir").onclick=()=>rubrica(i);
 }
 
 function rubrica(i){
   const c=CONSIGNAS[i];
-  const marcas={};
   app.innerHTML=`<div class="progreso"><span class="etiqueta">Autocorrección</span>
       <button class="boton tenue" style="margin:0" id="atras">Volver a mi respuesta</button></div>
-    <div class="tarjeta">
-      <p class="consigna" style="font-size:16px">${esc(c.texto)}</p>
-    </div>
+    <div class="tarjeta"><p class="consigna" style="font-size:16px">${esc(c.texto)}</p></div>
     <p class="porque">Tildá solo lo que realmente escribiste. Si lo pensaste pero no está en el papel, no cuenta: el profesor corrige lo que lee.</p>
     ${Object.keys(PESOS).map(k=>`
       <div class="criterio" data-c="${k}">
@@ -539,22 +685,18 @@ function rubrica(i){
         </div>
         ${c[k].map((it,n)=>`<label class="item"><input type="checkbox" data-c="${k}" data-n="${n}"><span>${esc(it)}</span></label>`).join("")}
       </div>`).join("")}
-    <div class="marcador">
-      <span class="etiqueta">Nota estimada</span>
-      <span class="nota" id="nota">0.0</span>
-    </div>
-    <p class="aviso">Es una estimación para orientarte, no la nota real. El profesor evalúa de forma integral, así que una respuesta bien articulada puede valer más que una lista completa de datos sueltos.</p>
+    <div class="marcador"><span class="etiqueta">Nota estimada</span><span class="nota" id="nota">0.0</span></div>
+    <p class="aviso">Es una estimación para orientarte, no la nota real. El profesor evalúa de forma integral: una respuesta bien articulada puede valer más que una lista completa de datos sueltos.</p>
     <div class="botonera"><button class="boton" id="otra">Otra consigna</button><button class="boton tenue" id="inicio">Inicio</button></div>`;
-
   const recalcular=()=>{
     let total=0;
     document.querySelectorAll(".criterio").forEach(div=>{
       const k=div.dataset.c;
-      const cajas=div.querySelectorAll("input[type=checkbox]");
+      const todas=div.querySelectorAll("input[type=checkbox]").length;
       const tildadas=div.querySelectorAll("input[type=checkbox]:checked").length;
-      const p=PESOS[k]*(tildadas/cajas.length);
+      const p=PESOS[k]*(tildadas/todas);
       div.querySelector(".obtenido").textContent=p.toFixed(1);
-      div.classList.toggle("completo", tildadas===cajas.length);
+      div.classList.toggle("completo", tildadas===todas);
       total+=p;
     });
     document.getElementById("nota").textContent=total.toFixed(1);
