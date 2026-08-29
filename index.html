@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)file:///Users/maxrubatto/Downloads/historia-3ro-septiembre.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historia 3º — Clases 11 a 15</title>
+<style>
+:root{
+  --tinta:#101A33; --superficie:#1B2745; --superficie-alta:#243154; --borde:#33406B;
+  --texto:#E8E6E0; --tenue:#8A94AD; --senal:#F2B134; --acierto:#4FD1A5; --error:#FF7A7A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--tinta);color:var(--texto);min-height:100%}
+body{font-family:Georgia,"Times New Roman",serif;line-height:1.55;padding:24px 18px 70px;-webkit-font-smoothing:antialiased}
+.envoltura{max-width:640px;margin:0 auto}
+.etiqueta{font-family:"Arial Narrow",Arial,system-ui,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:11px;color:var(--tenue)}
+.dato{font-family:"Courier New",Courier,monospace}
+
+.marca{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.marca h1{font-family:"Arial Narrow",Arial,system-ui,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:.11em;font-size:20px;font-weight:700}
+.marca .anio{font-family:"Courier New",Courier,monospace;font-size:12px;color:var(--senal)}
+.bajada{color:var(--tenue);font-size:14px;margin-bottom:24px}
+
+.riel{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--borde);border:1px solid var(--borde);margin-bottom:24px}
+.caja{background:var(--superficie);padding:11px 12px 12px;text-align:center}
+.caja.activa{background:var(--superficie-alta)}
+.caja .cuenta{font-family:"Courier New",Courier,monospace;font-size:26px;line-height:1;display:block;margin-bottom:5px}
+.caja[data-caja="1"] .cuenta{color:var(--senal)}
+.caja[data-caja="3"] .cuenta{color:var(--acierto)}
+
+.opciones-modo{display:grid;gap:10px;margin-bottom:26px}
+.modo{display:block;width:100%;text-align:left;cursor:pointer;background:var(--superficie);border:1px solid var(--borde);border-left:3px solid var(--senal);padding:16px;color:var(--texto);font-family:inherit;font-size:17px;transition:background .18s,transform .18s}
+.modo:hover{background:var(--superficie-alta);transform:translateX(3px)}
+.modo .desc{display:block;color:var(--tenue);font-size:14px;margin-top:4px;line-height:1.45}
+
+.pesos{border:1px solid var(--borde);padding:14px 16px;margin-bottom:8px}
+.peso{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:15px}
+.peso .n{font-family:"Courier New",Courier,monospace;color:var(--senal)}
+.peso.destacado .n{color:var(--acierto)}
+
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);padding:22px 20px;margin-bottom:16px}
+.tarjeta.entra{animation:deslizar .28s ease-out}
+@keyframes deslizar{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+.pregunta{font-size:19px;line-height:1.45;margin:9px 0 18px}
+.consigna{font-size:18px;line-height:1.55;margin:10px 0 6px}
+.consigna em{color:var(--senal);font-style:italic}
+
+.opcion{display:block;width:100%;text-align:left;cursor:pointer;background:transparent;border:1px solid var(--borde);padding:12px 14px;margin-bottom:8px;color:var(--texto);font-family:inherit;font-size:16px;line-height:1.4;transition:background .15s,border-color .15s}
+.opcion:hover:not(:disabled){background:var(--superficie-alta);border-color:var(--tenue)}
+.opcion:disabled{cursor:default}
+.opcion.bien{border-color:var(--acierto);background:rgba(79,209,165,.13)}
+.opcion.mal{border-color:var(--error);background:rgba(255,122,122,.11)}
+.opcion .orden{font-family:"Courier New",Courier,monospace;color:var(--senal);margin-right:9px;font-size:14px}
+
+input[type=text],textarea{width:100%;background:var(--tinta);border:1px solid var(--borde);color:var(--texto);padding:12px 14px;font-family:inherit;font-size:16px;line-height:1.55}
+textarea{min-height:190px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--senal);outline-offset:1px}
+
+.boton{cursor:pointer;background:var(--senal);color:var(--tinta);border:none;padding:12px 22px;margin-top:12px;font-family:"Arial Narrow",Arial,system-ui,sans-serif;font-stretch:condensed;text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:13px}
+.boton:hover{filter:brightness(1.1)}
+.boton.tenue{background:transparent;color:var(--tenue);border:1px solid var(--borde)}
+.boton.tenue:hover{color:var(--texto);border-color:var(--tenue);filter:none}
+.botonera{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.veredicto{border-top:1px solid var(--borde);margin-top:18px;padding-top:15px}
+.veredicto .fallo{color:var(--error)}
+.veredicto .logro{color:var(--acierto)}
+.porque{color:var(--tenue);font-size:15px;margin-top:7px;line-height:1.5}
+.porque strong{color:var(--texto);font-weight:normal}
+.progreso{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px}
+
+/* --- rúbrica --- */
+.criterio{border-left:3px solid var(--borde);padding:0 0 0 14px;margin:20px 0}
+.criterio.completo{border-left-color:var(--acierto)}
+.criterio-cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;gap:10px}
+.criterio-cab .puntos{font-family:"Courier New",Courier,monospace;font-size:13px;color:var(--senal);white-space:nowrap}
+.item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:15px;line-height:1.45;color:var(--tenue)}
+.item input{margin-top:5px;accent-color:var(--acierto);width:16px;height:16px;flex-shrink:0;cursor:pointer}
+.item.marcado{color:var(--texto)}
+.marcador{position:sticky;bottom:0;background:var(--superficie-alta);border:1px solid var(--borde);padding:13px 16px;display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+.marcador .nota{font-family:"Courier New",Courier,monospace;font-size:30px;line-height:1;color:var(--senal)}
+.aviso{color:var(--tenue);font-size:13px;margin-top:10px;line-height:1.5}
+
+.cierre{text-align:center;padding:34px 0}
+.cierre .marca-grande{font-family:"Courier New",Courier,monospace;font-size:52px;color:var(--senal);line-height:1}
+.repasar{border-left:3px solid var(--error);background:var(--superficie);padding:14px 16px;margin:20px 0;text-align:left;font-size:15px}
+.repasar li{margin:6px 0 0 18px;color:var(--tenue)}
+.pie{margin-top:34px;color:var(--tenue);font-size:13px;text-align:center;line-height:1.7}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <div class="marca">
+    <h1>Historia 3º — Clases 11 a 15</h1>
+    <span class="anio">1815 — 1820</span>
+  </div>
+  <p class="bajada">Restauración europea, Congreso de Tucumán, monarquía y república, federalismo artiguista, guerra y clases populares.</p>
+  <div id="app"><div class="riel"><div class="caja " data-caja="1"><span class="cuenta">30</span><span class="etiqueta">Por aprender</span></div><div class="caja " data-caja="2"><span class="cuenta">0</span><span class="etiqueta">En camino</span></div><div class="caja " data-caja="3"><span class="cuenta">0</span><span class="etiqueta">Sabido</span></div></div>
+    <div class="opciones-modo">
+      <button class="modo" id="m-repaso">Repaso rápido
+        <span class="desc">30 tarjetas de hechos, fechas y conceptos. 0 dominadas. Es la materia prima: sin estos datos no se puede argumentar.</span>
+      </button>
+      <button class="modo" id="m-simulacro">Simulacro con rúbrica
+        <span class="desc">Las 3 consignas del modelo más 2 variantes probables. Escribís la respuesta y después la corregís contra los criterios del profesor.</span>
+      </button>
+    </div>
+    <span class="etiqueta">Cómo se reparte la nota</span>
+    <div class="pesos" style="margin-top:8px">
+      <div class="peso "><span>Conexión de eventos</span><span class="n">2.5</span></div><div class="peso "><span>Comparación de ideas</span><span class="n">2.5</span></div><div class="peso destacado"><span>Relación con el presente</span><span class="n">3.0</span></div><div class="peso "><span>Redacción y vocabulario</span><span class="n">2.0</span></div>
+    </div>
+    <p class="aviso">Relación con el presente es el criterio que más pesa. Redacción vale 2 puntos: un quinto de la nota depende de cómo esté escrita la respuesta.</p>
+    <button class="boton tenue" id="reiniciar">Borrar progreso y borradores</button></div>
+  <p class="pie" id="pie">El examen tiene 3 consignas a desarrollar. No hay opción múltiple.</p>
+</div>
+
+<script>
+/* ==========================================================================
+   CONTENIDO — editá solo esta parte.
+   ========================================================================== */
+
+/* --- Modo 1: tarjetas de recuperación --- */
+const TARJETAS = [
+ {tipo:"escrita", p:"¿Qué rey volvió al trono de España en 1814 y restauró el absolutismo?",
+  ok:["fernando vii","fernando 7","fernando septimo","el rey fernando vii"],
+  por:"Anuló la Constitución de Cádiz de 1812 y persiguió a los liberales. Su regreso cerró la posibilidad de un acuerdo con las revoluciones americanas."},
+ {tipo:"opcion", p:"¿Qué principio guió al Congreso de Viena (1814–1815)?",
+  op:["La legitimidad: restaurar las monarquías anteriores a Napoleón","La soberanía popular","La autodeterminación de las colonias","El libre comercio mundial"], ok:0,
+  por:"Las potencias vencedoras rediseñaron Europa borrando los cambios revolucionarios y repartiendo territorios según el equilibrio entre ellas."},
+ {tipo:"opcion", p:"¿Qué era la Santa Alianza?",
+  op:["Un pacto de Rusia, Prusia y Austria para sofocar revoluciones liberales","Una alianza comercial entre España y Portugal","Un tratado de paz con Napoleón","Una coalición americana contra España"], ok:0,
+  por:"Comprometía a las monarquías a intervenir militarmente donde estallara una revolución. Convirtió a la independencia americana en una causa aislada."},
+ {tipo:"opcion", p:"¿Cuál fue la consecuencia directa de la Restauración para América?",
+  op:["España, ya libre de la guerra, envió tropas a reconquistar sus colonias","España reconoció la independencia americana","Se firmó la paz con los revolucionarios","Inglaterra ocupó el Río de la Plata"], ok:0,
+  por:"La expedición de Morillo llegó a Venezuela y Nueva Granada en 1815. En el Río de la Plata se temía una expedición equivalente."},
+ {tipo:"opcion", p:"¿Qué buscaba restablecer la Restauración monárquica?",
+  op:["El orden político y social anterior a la Revolución Francesa","El imperio de Napoleón","La república romana","El sistema colonial portugués"], ok:0,
+  por:"Incluyó dos operaciones: reponer en el trono a los monarcas desplazados y reorganizar las fronteras europeas."},
+ {tipo:"opcion", p:"¿Qué potencias participaron del Congreso de Viena?",
+  op:["Austria, Rusia, Prusia e Inglaterra","Austria, Rusia y Prusia solamente","Francia, España y Portugal","Inglaterra y Francia"], ok:0,
+  por:"Cuidado con no confundirlo con la Santa Alianza, que firmaron solo Austria, Rusia y Prusia. Inglaterra participó de Viena pero quedó afuera de la Alianza."},
+ {tipo:"escrita", p:"¿Qué emperador convocó el Congreso de Viena?",
+  ok:["francisco i","francisco primero","francisco i de austria","francisco","emperador francisco i"],
+  por:"Francisco I de Austria. La sede fue Viena y el arquitecto político del sistema fue su canciller, Metternich."},
+ {tipo:"opcion", p:"Según la carpeta, ¿con qué criterio se trazaron las nuevas fronteras en Viena?",
+  op:["Sin considerar los intereses, culturas ni religiones de los pobladores","Respetando las nacionalidades existentes","Mediante plebiscitos populares","Siguiendo los límites naturales"], ok:0,
+  por:"Ese criterio explica los conflictos nacionalistas que estallaron en Europa durante todo el siglo XIX."},
+ {tipo:"escrita", p:"¿Cómo se llamó el sistema de alianzas entre Austria, Rusia, Prusia e Inglaterra creado para contener a Francia?",
+  ok:["sistema metternich","metternich","el sistema metternich"],
+  por:"Buscaba impedir el resurgimiento de Francia y garantizar la ayuda mutua entre las potencias ante cualquier amenaza al orden restaurado."},
+ {tipo:"opcion", p:"¿Qué le pidió Fernando VII a la Santa Alianza respecto de América?",
+  op:["Que interviniera militarmente para sofocar los movimientos independentistas","Que reconociera la independencia de las colonias","Que mediara con Inglaterra","Que financiara el comercio colonial"], ok:0,
+  por:"El principio de intervención de la Santa Alianza servía tanto contra las revoluciones europeas como contra las americanas."},
+ {tipo:"opcion", p:"¿Por qué Inglaterra se opuso a que la Santa Alianza interviniera en América?",
+  op:["Por sus intereses económicos en la región","Por simpatía con los revolucionarios","Por un tratado firmado con España","Porque estaba en guerra con Austria"], ok:0,
+  por:"Dato clave: si esa intervención se hubiera concretado, la independencia americana habría enfrentado a toda Europa. El comercio inglés con América pesó más que la solidaridad monárquica."},
+ {tipo:"escrita", p:"¿Qué derrota de noviembre de 1815 hizo perder definitivamente el Alto Perú?",
+  ok:["sipe sipe","sipe-sipe","batalla de sipe sipe","viluma"],
+  por:"Fue el tercer y último fracaso del Ejército del Norte. Convenció a San Martín de que por ese camino no se llegaba a Lima."},
+ {tipo:"opcion", p:"¿Qué provincias no enviaron diputados al Congreso de Tucumán?",
+  op:["Las del Litoral, alineadas con Artigas","Las de Cuyo","Las del Alto Perú","Ninguna: asistieron todas"], ok:0,
+  por:"Santa Fe, Entre Ríos, Corrientes y la Banda Oriental estaban en la Liga de los Pueblos Libres y no reconocían la autoridad del Directorio porteño."},
+ {tipo:"opcion", p:"¿Qué forma de gobierno propuso Belgrano en el Congreso de Tucumán?",
+  op:["Una monarquía incaica con capital en el Cusco","Una república federal","Un protectorado británico","Una monarquía portuguesa"], ok:0,
+  por:"Buscaba una fórmula que fuera aceptable para la Europa restaurada y que a la vez diera legitimidad americana al nuevo Estado."},
+ {tipo:"opcion", p:"¿Por qué en 1816 se discutió seriamente coronar a un rey en el Río de la Plata?",
+  op:["Porque una monarquía constitucional tenía más chances de ser reconocida por Europa","Porque la población lo exigía","Porque Fernando VII lo había ofrecido","Porque la república estaba prohibida por ley"], ok:0,
+  por:"En plena Restauración, declararse república equivalía a declararse enemigo de todas las potencias. La monarquía era una estrategia diplomática."},
+ {tipo:"orden", p:"Ordená cronológicamente estos hechos.",
+  items:[["Derrota de Sipe Sipe",1815],["Declaración de la Independencia en Tucumán",1816],["Cruce de los Andes",1817],["Batalla de Maipú",1818],["Batalla de Cepeda",1820]],
+  por:"Fijate la lógica: se pierde el norte, se declara la independencia, se cambia de estrategia hacia el Pacífico y finalmente se derrumba el poder central."},
+ {tipo:"opcion", p:"¿En qué consistía el plan continental de San Martín?",
+  op:["Cruzar los Andes, liberar Chile y atacar Lima por mar","Insistir con el frente del Alto Perú","Negociar con Fernando VII","Buscar apoyo militar portugués"], ok:0,
+  por:"Entendió que la independencia no se aseguraba defendiendo territorio, sino destruyendo el centro del poder realista, que estaba en Lima."},
+ {tipo:"escrita", p:"¿Quién conducía la campaña independentista en el norte de Sudamérica, complementaria a la de San Martín?",
+  ok:["bolivar","simon bolivar","bolívar","simón bolívar"],
+  por:"Bolívar avanzaba desde Venezuela y Nueva Granada. Las dos campañas funcionaban como una pinza sobre el Perú realista."},
+ {tipo:"escrita", p:"¿Qué documento de 1813 reunía el programa político de Artigas?",
+  ok:["instrucciones del año xiii","las instrucciones del año xiii","instrucciones del año 13","instrucciones año xiii","instrucciones del ano xiii"],
+  por:"Pedían independencia, forma republicana, federación, autonomía de las provincias y capital fuera de Buenos Aires."},
+ {tipo:"opcion", p:"¿Qué establecía el Reglamento de Tierras de 1815 de Artigas?",
+  op:["Repartir tierras priorizando a los más pobres: negros libres, indios y criollos sin recursos","Entregar la tierra a los comerciantes porteños","Vender las tierras públicas a Inglaterra","Devolver las tierras a la Corona"], ok:0,
+  por:"Su frase resume el criterio: los más infelices serán los más privilegiados. Fue la medida social más radical del período."},
+ {tipo:"escrita", p:"¿Cómo se llamaba la confederación de provincias liderada por Artigas?",
+  ok:["liga de los pueblos libres","la liga de los pueblos libres","pueblos libres","liga federal"],
+  por:"Reunía a la Banda Oriental, Entre Ríos, Corrientes, Santa Fe y por momentos Córdoba, enfrentada al Directorio de Buenos Aires."},
+ {tipo:"opcion", p:"¿Qué actitud tomó el Directorio ante la invasión portuguesa a la Banda Oriental en 1816?",
+  op:["La toleró, porque eliminaba a Artigas sin costo propio","La combatió con el Ejército del Norte","Pidió ayuda a España","Firmó una alianza con Artigas"], ok:0,
+  por:"Es la contradicción del período: el gobierno que acababa de declarar la independencia aceptó una ocupación extranjera para deshacerse de un rival interno."},
+ {tipo:"opcion", p:"¿Qué era la papeleta de conchabo?",
+  op:["Un certificado de que el peón estaba empleado por un patrón","Un permiso para comerciar","Un documento de identidad para votar","Un título de propiedad de la tierra"], ok:0,
+  por:"El patrón la firmaba. Sin ella, un gaucho no podía circular libremente ni justificar su medio de vida."},
+ {tipo:"opcion", p:"¿Qué le ocurría a quien era hallado sin papeleta de conchabo?",
+  op:["Era declarado vago y malentretenido y destinado al ejército o a trabajos forzados","Recibía una multa menor","Se le retiraba el derecho a votar","No pasaba nada"], ok:0,
+  por:"Fue el mecanismo legal que convirtió al gaucho, hasta entonces libre y móvil, en mano de obra fija de la estancia."},
+ {tipo:"opcion", p:"¿Qué efecto económico tuvo la pérdida del Alto Perú?",
+  op:["Se cortó el circuito de la plata de Potosí que abastecía al interior","Aumentó la producción de trigo","Creció la industria textil de Buenos Aires","Se abarataron las importaciones"], ok:0,
+  por:"El interior perdió su principal mercado y su fuente de metálico. Su decadencia frente a Buenos Aires arranca acá."},
+ {tipo:"opcion", p:"¿A quién benefició la política de libre comercio del Directorio?",
+  op:["A Buenos Aires y su aduana, en perjuicio de las artesanías del interior","A los productores de Tucumán y Córdoba","A los comerciantes españoles","Al Alto Perú"], ok:0,
+  por:"Las manufacturas inglesas entraban baratas por el puerto y destruían la producción de ponchos, tejidos y vinos del interior."},
+ {tipo:"opcion", p:"¿Cuál era la base social del federalismo artiguista?",
+  op:["Gauchos, indios, negros libres, criollos pobres y hacendados del Litoral","La élite mercantil porteña","El clero y la nobleza española","Los comerciantes ingleses"], ok:0,
+  por:"Por eso su programa incluía reparto de tierras: no era solo una discusión sobre la forma del Estado, sino sobre quién tenía derechos."},
+ {tipo:"escrita", p:"¿Qué batalla de 1820 disolvió el poder central y abrió el período de las autonomías provinciales?",
+  ok:["cepeda","batalla de cepeda","la de cepeda"],
+  por:"Las fuerzas de Santa Fe y Entre Ríos derrotaron al Directorio. Desaparecieron el Director Supremo y el Congreso: quedaron las provincias."},
+ {tipo:"opcion", p:"¿Qué fórmula se agregó a la Declaración de Independencia poco después del 9 de julio?",
+  op:["Y de toda otra dominación extranjera","Bajo la protección de Inglaterra","Con reconocimiento de Portugal","Sujeta a la Santa Alianza"], ok:0,
+  por:"Se agregó por el avance portugués sobre la Banda Oriental y por las sospechas sobre los planes monárquicos del Directorio."},
+ {tipo:"opcion", p:"¿Qué reclamaba el federalismo respecto de la aduana y los ríos?",
+  op:["Libre navegación de los ríos y reparto de la renta aduanera entre las provincias","Cerrar los ríos al comercio","Entregar la aduana a Inglaterra","Eliminar todo impuesto"], ok:0,
+  por:"Buenos Aires cobraba sola la renta de la aduana y controlaba el acceso al Atlántico. Ese es el corazón material del conflicto."}
+];
+
+/* --- Modo 2: consignas de desarrollo con rúbrica --- */
+const PESOS = {c1:2.5, c2:2.5, c3:3.0, c4:2.0};
+const NOMBRES = {c1:"Conexión de eventos", c2:"Comparación de ideas", c3:"Relación con el presente", c4:"Redacción y vocabulario"};
+
+const CONSIGNAS = [
+{
+ origen:"Del modelo",
+ texto:"Explicá cómo la Restauración Monárquica en Europa tras la derrota de Napoleón influyó de manera directa en las decisiones tomadas en el Río de la Plata hacia 1816, tanto en la urgencia del Congreso de Tucumán como en los planes militares de San Martín y Bolívar.",
+ c1:["La derrota de Napoleón (1814–1815) devuelve el trono a Fernando VII, que restaura el absolutismo y anula la Constitución de Cádiz",
+     "El Congreso de Viena (Austria, Rusia, Prusia e Inglaterra) reorganiza las fronteras y restaura las ideologías del Antiguo Régimen",
+     "La Santa Alianza (Austria, Rusia y Prusia, 1815) se compromete a combatir todo intento revolucionario contra el poder absoluto de los reyes",
+     "Fernando VII pide a la Santa Alianza que intervenga en América, pero Inglaterra se opone por sus intereses económicos en la región",
+     "España, liberada de la guerra peninsular, puede enviar tropas de reconquista a América (expedición de Morillo, 1815)",
+     "La derrota de Sipe Sipe (1815) deja el camino abierto a los realistas desde el Alto Perú",
+     "Las Provincias Unidas quedan aisladas: ninguna potencia europea apoyaría una revolución republicana"],
+ c2:["Declarar la independencia era condición para negociar como Estado y para dar legitimidad a los ejércitos: de ahí la urgencia de 1816",
+     "Frente a la Europa restaurada se debatió coronar un rey (monarquía incaica de Belgrano o príncipe europeo) por ser más presentable que una república",
+     "San Martín abandona el frente del Alto Perú y diseña el plan continental: cruzar los Andes, liberar Chile, atacar Lima por mar",
+     "Bolívar opera desde el norte: ambas campañas forman una pinza sobre el centro realista del Perú",
+     "Los dos comparten el diagnóstico de que la independencia no se asegura defendiendo territorio sino destruyendo el poder realista en su centro"],
+ c3:["El contexto internacional condiciona las decisiones internas de un país, ayer y hoy",
+     "El reconocimiento internacional sigue siendo condición de existencia efectiva de un Estado",
+     "Un ejemplo actual de un país cuya soberanía o independencia se discute en foros internacionales",
+     "Los bloques y alianzas de hoy cumplen un papel comparable al de la Santa Alianza: alinear políticas internas"],
+ c4:["Usar el vocabulario de la carpeta: Restauración monárquica, Antiguo Régimen, Santa Alianza, sistema Metternich, Directorio, plan continental",
+     "Ordenar la respuesta: contexto europeo, después efecto en el Río de la Plata, después decisiones concretas",
+     "Fechar los hechos que se mencionan",
+     "Escribir párrafos conectados, no una lista de datos sueltos"]
+},
+{
+ origen:"Del modelo",
+ texto:"Compará las propuestas de organización política que se enfrentaron en la región entre 1815 y 1819 (Monarquía vs. República y Centralismo porteño vs. Federalismo de Artigas), indicando qué sectores sociales o figuras defendían cada postura.",
+ c1:["1815: cae Alvear y se convoca al Congreso; ese mismo año Artigas reúne el Congreso de Oriente y dicta el Reglamento de Tierras",
+     "1816: el Congreso de Tucumán sesiona sin los diputados del Litoral artiguista",
+     "1816–1820: invasión portuguesa a la Banda Oriental, tolerada por el Directorio porque debilitaba a Artigas",
+     "1820: la batalla de Cepeda disuelve el poder central y deja a las provincias autónomas",
+     "Las Instrucciones del año XIII (1813) ya habían fijado por escrito el programa federal"],
+ c2:["Monarquía: Belgrano y sectores del Congreso y del Directorio; buscaba reconocimiento europeo y orden social interno",
+     "República: Artigas y el Litoral; asociada a la soberanía popular y a la participación de los sectores bajos",
+     "Centralismo porteño: Directorio y comerciantes de Buenos Aires; control exclusivo de la aduana y del puerto",
+     "Federalismo artiguista: autonomía provincial, libre navegación de los ríos, reparto de la renta aduanera, capital fuera de Buenos Aires",
+     "Base social contrastante: élite mercantil e ilustrada porteña frente a gauchos, indios, negros libres, criollos pobres y hacendados del Litoral",
+     "El Reglamento de Tierras muestra que la disputa no era solo institucional sino sobre quién tenía derechos"],
+ c3:["La tensión entre Buenos Aires y el interior sigue vigente en la discusión sobre coparticipación federal",
+     "El debate actual sobre centralización del poder frente a autonomía de las provincias",
+     "El reparto de los recursos del puerto y la aduana como conflicto que atraviesa dos siglos",
+     "Cómo se resuelven hoy estas disputas por vía institucional y no por la guerra civil"],
+ c4:["Usar los términos propios: federalismo, centralismo, soberanía particular de los pueblos, Liga de los Pueblos Libres, Directorio",
+     "Comparar en paralelo eje por eje, en vez de describir primero uno y después el otro",
+     "Nombrar quién defendía cada postura, no solo enunciar la postura",
+     "Evitar juzgar con categorías de hoy sin explicar el contexto"]
+},
+{
+ origen:"Del modelo",
+ texto:"Analizá cómo las guerras de independencia transformaron la economía y la vida cotidiana de las clases populares (como la exigencia de la papeleta de conchabo a los gauchos), y reflexioná sobre en qué medida la libertad de trabajo y circulación que existe hoy se diferencia de aquellas restricciones del siglo XIX.",
+ c1:["La guerra permanente desde 1810 obliga a financiar ejércitos y a llenarlos de hombres mediante la leva forzosa",
+     "La pérdida del Alto Perú corta el circuito de la plata de Potosí que abastecía al interior",
+     "La economía se reorienta al Atlántico: crecen la ganadería y la estancia en Buenos Aires",
+     "El libre comercio beneficia al puerto y arruina las artesanías del interior (Córdoba, Tucumán, Catamarca)",
+     "Gauchos, indios y esclavos son incorporados a la fuerza a los ejércitos"],
+ c2:["La papeleta de conchabo certificaba que el peón trabajaba para un patrón, y la firmaba el patrón",
+     "Sin papeleta se lo declaraba vago y malentretenido: destino al ejército o a trabajos forzados",
+     "Su función real era fijar al gaucho, antes libre y móvil, como mano de obra estable de la estancia",
+     "Restringía la circulación además del trabajo: moverse sin papel volvía sospechoso a cualquiera",
+     "Contraste central: la independencia proclamaba libertad mientras endurecía la coerción sobre los sectores populares"],
+ c3:["Hoy la Constitución garantiza trabajar y ejercer industria lícita, y entrar, transitar y salir del territorio",
+     "El trabajo forzoso está prohibido y la relación laboral se rige por contrato y por derechos laborales",
+     "Persisten formas de coerción: informalidad, trabajo forzado, servidumbre por deuda",
+     "Los documentos de hoy acreditan identidad y derechos; la papeleta, en cambio, habilitaba o castigaba el movimiento",
+     "Matizar: la libertad hoy es un derecho exigible, no una concesión del patrón"],
+ c4:["Usar los términos del período: conchabo, leva, vago y malentretenido, circuito comercial, ganaderización",
+     "Distinguir con claridad libertad formal de libertad efectiva",
+     "Tomar una posición fundada en la parte reflexiva, sin quedarse en la descripción",
+     "Cerrar con una conclusión propia, no con un resumen de lo ya dicho"]
+},
+{
+ origen:"Variante probable",
+ texto:"Explicá por qué el Congreso de Tucumán declaró la independencia en 1816 y no antes, relacionando la decisión con la situación militar en el Alto Perú y con el contexto internacional.",
+ c1:["Entre 1810 y 1815 se gobernó en nombre de Fernando VII: la máscara permitía no romper del todo con España",
+     "El regreso de Fernando VII en 1814 vuelve insostenible esa ficción",
+     "Sipe Sipe (1815) muestra que la guerra podía perderse y exige definiciones",
+     "La Restauración europea deja a la revolución sin aliados posibles",
+     "El avance portugués sobre la Banda Oriental amenaza con otra dominación extranjera"],
+ c2:["Un Estado sin independencia declarada no podía firmar tratados ni conseguir préstamos ni reconocimiento",
+     "San Martín presionaba por la declaración para que su ejército peleara por una causa definida y no por una ambigüedad",
+     "Se contrapone la posición de quienes preferían esperar un momento internacional más favorable",
+     "La discusión monárquica convivió con la declaración: independencia no significaba automáticamente república"],
+ c3:["Los momentos en que un país define su rumbo bajo presión externa, y cómo se toman esas decisiones hoy",
+     "El valor del reconocimiento internacional para un Estado nuevo",
+     "Cómo la urgencia militar o económica condiciona decisiones políticas de largo plazo"],
+ c4:["Fechar con precisión y distinguir causas de detonantes",
+     "Usar vocabulario del período: máscara de Fernando VII, Directorio, Restauración",
+     "Responder la pregunta que se hace (por qué en 1816 y no antes), sin desviarse a narrar la sesión"]
+},
+{
+ origen:"Variante probable",
+ texto:"Compará la situación de gauchos, indios y esclavos antes y después de las guerras de independencia, y discutí en qué medida la independencia significó libertad para todos los sectores sociales.",
+ c1:["La guerra necesita soldados: se recurre a la leva de gauchos e indios y al rescate de esclavos para las filas",
+     "La Asamblea del año XIII dicta la libertad de vientres, pero no abole la esclavitud",
+     "El Reglamento de Tierras de Artigas (1815) reparte tierras priorizando a los más pobres, y es la excepción del período",
+     "Tras la guerra se endurece el control sobre la mano de obra rural mediante la papeleta de conchabo",
+     "El avance de la estancia reduce el espacio de vida autónoma del gaucho"],
+ c2:["La independencia política del Estado no equivalió a la libertad concreta de los sectores populares",
+     "Comparar la promesa igualitaria de 1810–1816 con las prácticas efectivas de coerción laboral",
+     "Contrastar el proyecto artiguista, que sí redistribuía, con el orden que se impuso después de su derrota",
+     "El esclavo que peleaba obtenía la libertad a cambio de la vida: una libertad condicionada",
+     "Distinguir entre igualdad ante la ley proclamada y desigualdad social sostenida"],
+ c3:["La diferencia entre derechos declarados y derechos ejercidos, ayer y hoy",
+     "Situaciones actuales donde la ley reconoce un derecho que en los hechos no se cumple",
+     "Cómo se amplió la ciudadanía a lo largo de dos siglos y qué grupos quedaron afuera más tiempo"],
+ c4:["Evitar el anacronismo: explicar el contexto antes de juzgar",
+     "Sostener una tesis clara sobre si hubo o no libertad para todos",
+     "Usar ejemplos concretos y no generalizaciones"]
+}
+];
+/* ====================== fin del contenido editable ====================== */
+
+const enMemoria = {};
+const Guardado = {
+  leer(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return enMemoria[k] ?? null; } },
+  poner(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ enMemoria[k]=v; } }
+};
+let cajas = Guardado.leer("h3.cajas") || {};
+let borradores = Guardado.leer("h3.borradores") || {};
+const guardarCajas = () => Guardado.poner("h3.cajas", cajas);
+const guardarBorradores = () => Guardado.poner("h3.borradores", borradores);
+const cajaDe = i => cajas[i] || 1;
+
+const app = document.getElementById("app");
+const pie = document.getElementById("pie");
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+const mezclar = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+
+function riel(activa){
+  const t={1:0,2:0,3:0};
+  TARJETAS.forEach((_,i)=>t[cajaDe(i)]++);
+  const n={1:"Por aprender",2:"En camino",3:"Sabido"};
+  return `<div class="riel">${[1,2,3].map(k=>`<div class="caja ${activa===k?"activa":""}" data-caja="${k}"><span class="cuenta">${t[k]}</span><span class="etiqueta">${n[k]}</span></div>`).join("")}</div>`;
+}
+
+/* ---------------- inicio ---------------- */
+function inicio(){
+  pie.textContent = "El examen tiene 3 consignas a desarrollar. No hay opción múltiple.";
+  const sabidas = TARJETAS.filter((_,i)=>cajaDe(i)===3).length;
+  app.innerHTML = riel() + `
+    <div class="opciones-modo">
+      <button class="modo" id="m-repaso">Repaso rápido
+        <span class="desc">${TARJETAS.length} tarjetas de hechos, fechas y conceptos. ${sabidas} dominadas. Es la materia prima: sin estos datos no se puede argumentar.</span>
+      </button>
+      <button class="modo" id="m-simulacro">Simulacro con rúbrica
+        <span class="desc">Las 3 consignas del modelo más 2 variantes probables. Escribís la respuesta y después la corregís contra los criterios del profesor.</span>
+      </button>
+    </div>
+    <span class="etiqueta">Cómo se reparte la nota</span>
+    <div class="pesos" style="margin-top:8px">
+      ${Object.keys(PESOS).map(k=>`<div class="peso ${k==="c3"?"destacado":""}"><span>${NOMBRES[k]}</span><span class="n">${PESOS[k].toFixed(1)}</span></div>`).join("")}
+    </div>
+    <p class="aviso">Relación con el presente es el criterio que más pesa. Redacción vale 2 puntos: un quinto de la nota depende de cómo esté escrita la respuesta.</p>
+    <button class="boton tenue" id="reiniciar">Borrar progreso y borradores</button>`;
+  document.getElementById("m-repaso").onclick = arrancarRepaso;
+  document.getElementById("m-simulacro").onclick = listaConsignas;
+  document.getElementById("reiniciar").onclick = () => {
+    if(confirm("¿Borrar el progreso de las tarjetas y todos los borradores escritos?")){
+      cajas={}; borradores={}; guardarCajas(); guardarBorradores(); inicio();
+    }
+  };
+}
+
+/* ---------------- modo repaso ---------------- */
+let S=null;
+function arrancarRepaso(){
+  const cola = TARJETAS.map((t,i)=>({t,i})).sort((a,b)=>cajaDe(a.i)-cajaDe(b.i)).slice(0,8);
+  S={cola:mezclar(cola),pos:0,bien:0,total:0,fallos:[]};
+  siguiente();
+}
+function siguiente(){
+  if(S.pos>=S.cola.length) return cierreRepaso();
+  const {t,i}=S.cola[S.pos];
+  let cuerpo="";
+  if(t.tipo==="opcion"){
+    cuerpo = mezclar(t.op.map((txt,k)=>({txt,k}))).map(o=>`<button class="opcion" data-k="${o.k}">${esc(o.txt)}</button>`).join("");
+  } else if(t.tipo==="escrita"){
+    cuerpo = `<input type="text" id="campo" autocomplete="off" placeholder="Escribí tu respuesta"><button class="boton" id="comprobar">Comprobar</button>`;
+  } else {
+    cuerpo = mezclar(t.items.map((it,k)=>({txt:it[0],k}))).map(o=>`<button class="opcion" data-k="${o.k}"><span class="orden"></span>${esc(o.txt)}</button>`).join("")
+           + `<button class="boton" id="comprobar" disabled>Comprobar</button>`;
+  }
+  app.innerHTML = riel(cajaDe(i)) + `
+    <div class="progreso">
+      <span class="etiqueta">Repaso rápido</span>
+      <span class="dato" style="font-size:13px;color:var(--tenue)">${S.pos+1} / ${S.cola.length}</span>
+    </div>
+    <div class="tarjeta entra">
+      <span class="etiqueta">${t.tipo==="orden"?"Ordená cronológicamente":t.tipo==="escrita"?"Respuesta corta":"Elegí una opción"}</span>
+      <p class="pregunta">${esc(t.p)}</p>
+      <div>${cuerpo}</div>
+      <div id="veredicto"></div>
+    </div>`;
+  if(t.tipo==="opcion"){
+    document.querySelectorAll(".opcion").forEach(b=>b.onclick=()=>resolver(Number(b.dataset.k)===t.ok,b));
+  } else if(t.tipo==="escrita"){
+    const campo=document.getElementById("campo"); campo.focus();
+    const ir=()=>resolver(t.ok.some(r=>normalizar(r)===normalizar(campo.value)));
+    document.getElementById("comprobar").onclick=ir;
+    campo.onkeydown=e=>{if(e.key==="Enter")ir();};
+  } else {
+    const elegido=[];
+    document.querySelectorAll(".opcion").forEach(b=>b.onclick=()=>{
+      if(b.dataset.puesto) return;
+      elegido.push(Number(b.dataset.k));
+      b.dataset.puesto=elegido.length;
+      b.querySelector(".orden").textContent=elegido.length+".";
+      if(elegido.length===t.items.length) document.getElementById("comprobar").disabled=false;
+    });
+    document.getElementById("comprobar").onclick=()=>{
+      let ok=true;
+      for(let n=0;n<elegido.length-1;n++) if(t.items[elegido[n]][1] > t.items[elegido[n+1]][1]) ok=false;
+      resolver(ok);
+    };
+  }
+}
+function resolver(bien,boton){
+  const {t,i}=S.cola[S.pos];
+  cajas[i] = bien ? Math.min(3,cajaDe(i)+1) : 1;
+  guardarCajas();
+  S.total++; bien ? S.bien++ : S.fallos.push(t.p);
+  document.querySelectorAll(".opcion").forEach(b=>b.disabled=true);
+  const campo=document.getElementById("campo"); if(campo) campo.disabled=true;
+  const comp=document.getElementById("comprobar"); if(comp) comp.remove();
+  if(boton) boton.classList.add(bien?"bien":"mal");
+  let correcta="";
+  if(!bien){
+    if(t.tipo==="opcion"){
+      correcta=t.op[t.ok];
+      document.querySelectorAll(".opcion").forEach(b=>{if(Number(b.dataset.k)===t.ok)b.classList.add("bien");});
+    } else if(t.tipo==="escrita"){
+      correcta=t.ok[0].charAt(0).toUpperCase()+t.ok[0].slice(1);
+    } else {
+      correcta=t.items.slice().sort((a,b)=>a[1]-b[1]).map(x=>`${x[0]} (${x[1]})`).join(" → ");
+    }
+  }
+  document.getElementById("veredicto").innerHTML=`
+    <div class="veredicto">
+      <span class="etiqueta ${bien?"logro":"fallo"}">${bien?"Correcto — sube de caja":"Vuelve a la primera caja"}</span>
+      ${correcta?`<p class="porque" style="margin-top:6px">Respuesta: <strong>${esc(correcta)}</strong></p>`:""}
+      <p class="porque">${esc(t.por)}</p>
+      <button class="boton" id="seguir">${S.pos+1>=S.cola.length?"Ver resultado":"Siguiente"}</button>
+    </div>`;
+  const b=document.getElementById("seguir"); b.focus();
+  b.onclick=()=>{S.pos++;siguiente();};
+}
+function cierreRepaso(){
+  app.innerHTML = riel() + `
+    <div class="cierre">
+      <span class="etiqueta">Ronda terminada</span>
+      <p class="marca-grande">${S.bien}/${S.total}</p>
+      ${S.fallos.length?`<div class="repasar"><span class="etiqueta">Para volver a mirar en la carpeta</span><ul>${S.fallos.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:`<p class="porque" style="margin-top:14px">Ronda perfecta. Ya podés pasar al simulacro.</p>`}
+      <div class="botonera" style="justify-content:center">
+        <button class="boton" id="otra">Otra ronda</button>
+        <button class="boton tenue" id="volver">Volver al inicio</button>
+      </div>
+    </div>`;
+  document.getElementById("otra").onclick=arrancarRepaso;
+  document.getElementById("volver").onclick=inicio;
+}
+
+/* ---------------- modo simulacro ---------------- */
+function listaConsignas(){
+  pie.textContent="";
+  app.innerHTML=`<div class="progreso"><span class="etiqueta">Simulacro con rúbrica</span>
+      <button class="boton tenue" style="margin:0" id="volver">Inicio</button></div>
+    <p class="porque" style="margin-bottom:18px">Elegí una consigna, escribí la respuesta completa y recién después mirá la rúbrica. Si espiás antes, no sirve.</p>
+    <div class="opciones-modo">${CONSIGNAS.map((c,i)=>{
+      const escrito=(borradores[i]||"").trim().length;
+      return `<button class="modo" data-i="${i}">
+        <span class="etiqueta">${c.origen}</span>
+        <span class="desc" style="color:var(--texto);font-size:16px;margin-top:6px">${esc(c.texto.slice(0,110))}…</span>
+        <span class="desc dato" style="font-size:12px">${escrito?escrito+" caracteres escritos":"sin empezar"}</span>
+      </button>`;}).join("")}</div>`;
+  document.getElementById("volver").onclick=inicio;
+  document.querySelectorAll(".modo").forEach(b=>b.onclick=()=>escribir(Number(b.dataset.i)));
+}
+
+function escribir(i){
+  const c=CONSIGNAS[i];
+  app.innerHTML=`<div class="progreso"><span class="etiqueta">${c.origen}</span>
+      <button class="boton tenue" style="margin:0" id="atras">Volver</button></div>
+    <div class="tarjeta entra">
+      <p class="consigna">${esc(c.texto)}</p>
+      <p class="porque" style="margin-bottom:14px">Escribí como si fuera el examen: párrafos, no bullets. Apuntá a unas 250 palabras.</p>
+      <textarea id="respuesta" placeholder="Tu respuesta…">${esc(borradores[i]||"")}</textarea>
+      <div class="botonera">
+        <button class="boton" id="corregir">Ya respondí — ver la rúbrica</button>
+        <span class="dato" id="contador" style="font-size:13px;color:var(--tenue)"></span>
+      </div>
+    </div>`;
+  const ta=document.getElementById("respuesta");
+  const cont=document.getElementById("contador");
+  const actualizar=()=>{
+    const palabras=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+    cont.textContent=palabras+" palabras";
+    borradores[i]=ta.value; guardarBorradores();
+  };
+  ta.oninput=actualizar; actualizar(); ta.focus();
+  document.getElementById("atras").onclick=listaConsignas;
+  document.getElementById("corregir").onclick=()=>rubrica(i);
+}
+
+function rubrica(i){
+  const c=CONSIGNAS[i];
+  const marcas={};
+  app.innerHTML=`<div class="progreso"><span class="etiqueta">Autocorrección</span>
+      <button class="boton tenue" style="margin:0" id="atras">Volver a mi respuesta</button></div>
+    <div class="tarjeta">
+      <p class="consigna" style="font-size:16px">${esc(c.texto)}</p>
+    </div>
+    <p class="porque">Tildá solo lo que realmente escribiste. Si lo pensaste pero no está en el papel, no cuenta: el profesor corrige lo que lee.</p>
+    ${Object.keys(PESOS).map(k=>`
+      <div class="criterio" data-c="${k}">
+        <div class="criterio-cab">
+          <span class="etiqueta">${NOMBRES[k]}</span>
+          <span class="puntos"><span class="obtenido">0.0</span> / ${PESOS[k].toFixed(1)}</span>
+        </div>
+        ${c[k].map((it,n)=>`<label class="item"><input type="checkbox" data-c="${k}" data-n="${n}"><span>${esc(it)}</span></label>`).join("")}
+      </div>`).join("")}
+    <div class="marcador">
+      <span class="etiqueta">Nota estimada</span>
+      <span class="nota" id="nota">0.0</span>
+    </div>
+    <p class="aviso">Es una estimación para orientarte, no la nota real. El profesor evalúa de forma integral, así que una respuesta bien articulada puede valer más que una lista completa de datos sueltos.</p>
+    <div class="botonera"><button class="boton" id="otra">Otra consigna</button><button class="boton tenue" id="inicio">Inicio</button></div>`;
+
+  const recalcular=()=>{
+    let total=0;
+    document.querySelectorAll(".criterio").forEach(div=>{
+      const k=div.dataset.c;
+      const cajas=div.querySelectorAll("input[type=checkbox]");
+      const tildadas=div.querySelectorAll("input[type=checkbox]:checked").length;
+      const p=PESOS[k]*(tildadas/cajas.length);
+      div.querySelector(".obtenido").textContent=p.toFixed(1);
+      div.classList.toggle("completo", tildadas===cajas.length);
+      total+=p;
+    });
+    document.getElementById("nota").textContent=total.toFixed(1);
+  };
+  document.querySelectorAll(".item input").forEach(cb=>cb.onchange=()=>{
+    cb.closest(".item").classList.toggle("marcado",cb.checked);
+    recalcular();
+  });
+  recalcular();
+  document.getElementById("atras").onclick=()=>escribir(i);
+  document.getElementById("otra").onclick=listaConsignas;
+  document.getElementById("inicio").onclick=inicio;
+}
+
+inicio();
+</script>
+
+
+</body></html>
